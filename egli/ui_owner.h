@@ -24,7 +24,7 @@ namespace egli
                     return ui::invoke_event(::unrefwrap(processor), ui::event_for<EventStyleSelector>(e));
                 }
 
-                return std::nullopt;
+                return ui::event_result_opt_t{};
             }
         };
     }

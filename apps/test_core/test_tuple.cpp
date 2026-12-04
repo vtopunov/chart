@@ -5,6 +5,17 @@
 
 void test_tuple() noexcept
 {
+    const struct __errno_holder__
+    {
+        const int value{ errno };
+
+        ~__errno_holder__() noexcept
+        {
+            errno = value;
+        }
+    } hold_errno;
+
+
     {
         static constexpr tuple<int, char, double, void*, unsigned> t{ 1, '\x2', 3, nullptr, 5u };
         constexpr auto p4t = get_ptr<4>(&t);

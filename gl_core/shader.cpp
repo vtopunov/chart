@@ -104,9 +104,9 @@ namespace gl
             };
 
             const std::string_view log_string_view
-            { 
-                std::data(log_string), 
-                std::size(log_string) 
+            {
+                std::data(log_string),
+                std::size(log_string)
             };
 
             e_debug(format, log_string_view);
@@ -185,9 +185,15 @@ namespace gl
 
     void set_source(shader_resource shader, source_view source) noexcept
     {
-        const auto source_data = source.data();
-        const auto source_length = narrow<GLint>(source.size());
-        glShaderSource(to_underlying(shader), 1, &source_data, &source_length);
+        static constexpr source_view source0 =
+            "#version 310 es\n"
+            "precision highp float;\n";
+
+        const GLchar* const sources[]{ source0.data(), source.data() };
+        const GLint lengths[]{ narrow<GLint>(source0.size()), narrow<GLint>(source.size()) };
+        static_assert(std::size(sources) == std::size(lengths));
+        constexpr auto count = narrow<GLsizei>(std::size(sources));
+        glShaderSource(to_underlying(shader), count, sources, lengths);
     }
 
     bool compile(shader_resource shader) noexcept

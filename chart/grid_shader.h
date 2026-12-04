@@ -20,8 +20,6 @@ namespace chart
                 static constexpr auto eps = 0.1;
 
                 static constexpr auto source = R"(
-                    precision mediump float;
-
                     uniform vec2 u_position;
                     uniform vec2 u_size;
                     uniform vec2 u_viewport;
@@ -29,6 +27,8 @@ namespace chart
                     uniform vec2 u_width;
                     uniform vec2 u_begin;
                     uniform vec2 u_repeat;                 
+
+                    out vec4 fragColor;
 
                     const float eps = 0.1;
 
@@ -51,11 +51,11 @@ namespace chart
                         bool b_y_grid_filter = b_grid.y && !b_out_of_grid.y;
                         if( (b_x_bound && b_x_grid_filter) || (b_y_bound && b_y_grid_filter) )
                         {
-                            gl_FragColor = u_color;
+                            fragColor = u_color;
                         }
                         else
                         {
-                            gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
+                            fragColor = vec4(0.0, 0.0, 0.0, 0.0);
                         }
                     }
                 )"_frag_glsl;

@@ -16,10 +16,10 @@ namespace
         static const auto shaders = gl::create_program
         (
             R"(
-                attribute vec2 a_position;
-                attribute vec2 a_texture;
+                in vec2 a_position;
+                in vec2 a_texture;
 
-                varying vec2 v_texture;
+                out vec2 v_texture;
 
                 void main()
                 {
@@ -28,20 +28,19 @@ namespace
                 }
             )"_vert_glsl,
             R"(
-                precision mediump float;
-
                 uniform sampler2D s_base_texture;
                 uniform sampler2D s_mix_texture;
-                varying vec2 v_texture;
+                in vec2 v_texture;
+                out vec4 fragColor;
 
                 void main()
                 {                
                     vec4 base_color;
                     vec4 mix_color;
 
-                    base_color = texture2D(s_base_texture, v_texture);
-                    mix_color = texture2D(s_mix_texture, v_texture);
-                    gl_FragColor = base_color * (mix_color + 0.25);
+                    base_color = texture(s_base_texture, v_texture);
+                    mix_color = texture(s_mix_texture, v_texture);
+                    fragColor = base_color * (mix_color + 0.25);
                 }
            )"_frag_glsl
         );

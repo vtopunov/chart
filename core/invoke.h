@@ -1,7 +1,6 @@
 #pragma once
 
 #include <core/utility.h>
-#include <core/null.h>
 
 
 template<class Fn, class... Args>
@@ -176,11 +175,25 @@ struct invoke_if_exist_r_t
     }
 };
 
+template<class R, class Or>
+struct invoke_if_exist_r_or_t : invoke_if_exist_r_t<R, Or, Or>
+{
+    constexpr invoke_if_exist_r_or_t() noexcept = default;
+
+    constexpr explicit invoke_if_exist_r_or_t(const Or& fn_or) noexcept
+        : invoke_if_exist_r_t<R, Or, Or>{ fn_or, fn_or }
+    {}
+};
+
+template<class R>
+using invoke_if_exist_r_or_default_t = invoke_if_exist_r_or_t<R, instance_default_t<R> >;
+
+template <class Or>
+invoke_if_exist_r_or_t(Or&&) -> invoke_if_exist_r_or_t<std::decay_t<std::invoke_result_t<Or>>, Or>;
+
 template<class R>
 inline constexpr invoke_if_exist_r_t<R> invoke_if_exist_r{};
 
-template<class R, class MakeNull = instance_null_t<null_t<R> > >
-inline constexpr invoke_if_exist_r_t<R, MakeNull, MakeNull> invoke_if_exist_r_or_null{};
 
 template<class Fn, class R, class... Args>
 using invoke_r_result_t = decltype(invoke_if_exist_r<R>(std::declval<Fn>(), std::declval<Args>()...));

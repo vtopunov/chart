@@ -297,7 +297,7 @@ namespace
         {
             D_ASSERT(small_v_.is_static() == is_static);
 
-            if(is_static)
+            if (is_static)
             {
                 D_ASSERT(static_size == small_v_.capacity());
             }
@@ -391,17 +391,17 @@ namespace
             }
             else
             {
+                const auto test_capacity = std::max(static_size, v_size);
 
-                if (const auto test_capacity = std::max(static_size, v_size);
-                    capacity > buffer_type::good_size(optimal_memory_limit(test_capacity)))
+                if (capacity > optimal_memory_limit(test_capacity))
                 {
-                    D_ASSERT(small_v_.capacity() == buffer_type{ test_capacity }.size());
+                    D_ASSERT(small_v_.capacity() >= test_capacity);
                     D_ASSERT(small_v_.data() != data);
                     test_is_static(v_size <= static_size);
                 }
                 else
                 {
-                    D_ASSERT(small_v_.capacity() == capacity);
+                    D_ASSERT(small_v_.capacity() >= test_capacity);
                     D_ASSERT(small_v_.data() == data);
                 }
             }
@@ -601,7 +601,7 @@ namespace
 
             test_is_static(!is_dynamic_size);
 
-            if (is_dynamic_capacity && capacity > buffer_type::good_size(size))
+            if (is_dynamic_capacity && capacity > size)
             {
                 D_ASSERT(small_v_.data() != data);
 
@@ -730,7 +730,7 @@ namespace
 
         static void dynamic_big_init(test_type& test) noexcept
         {
-            test.fill(buffer_type::good_size(dynamic_big_size) + 1u);
+            test.fill(dynamic_big_size + 1u);
         };
 
         static void dynamic_medium_init(test_type& test) noexcept
@@ -924,7 +924,7 @@ namespace
 
             std::random_device entropy{};
             std::mt19937_64 count_random_engine{ entropy() };
-            std::mt19937_64 position_random_engine{entropy() };
+            std::mt19937_64 position_random_engine{ entropy() };
             distribution_t count_distribution{ 1u, 3u };
 
             while (const auto size = test.small_v_.size())

@@ -34,9 +34,11 @@
 
 namespace os
 {
-    using dword_t = unsigned long;
-    using word_t = unsigned short;
+    using ushort_t = unsigned short;
     using uint_t = unsigned int;
+    using ulong_t = unsigned long;
+    using word_t = ushort_t;
+    using dword_t = std::conditional_t<sizeof(ulong_t) == sizeof(uint_t), ulong_t, uint_t>;
     using word_parameter_t = size_t;
     using long_parameter_t = ptrdiff_t;
     using long_result_t = ptrdiff_t;
@@ -87,13 +89,11 @@ D_WARNING_POP
 
 #elif defined(D_OS_ANDROID)
 struct ANativeWindow;
-struct ASensorManager;
-struct ASensorEventQueue;
 struct AInputEvent;
 struct android_poll_source;
 struct AAsset;
 
-extern "C" int ALooper_pollAll(int timeoutMillis, int* outFd, int* outEvents, void** outData);
+extern "C" int ALooper_pollOnce(int timeoutMillis, int* outFd, int* outEvents, void** outData);
 
 #endif
 
@@ -105,8 +105,6 @@ namespace os
 
 #elif defined(D_OS_ANDROID)
     using window_handle_t = ANativeWindow*;
-    using sensor_manager_handle_t = ASensorManager*;
-    using sensor_event_queue_handle_t = ASensorEventQueue*;
     using asset_handle_t = AAsset*;
 
 #endif

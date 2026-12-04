@@ -546,10 +546,7 @@ public:
                 }
                 else
                 {
-                    if (capacity > buffer_type::good_size(size))
-                    {
-                        ok = _try_reallocate(size);
-                    }
+                    ok = _try_reallocate(size);
                 }
             }
         }
@@ -887,22 +884,15 @@ private:
 
             const auto current_capacity = std::size(dynamic_);
 
-            if (current_capacity >= capacity_limit) [[unlikely]]
+            if (current_capacity > capacity_limit) [[unlikely]]
             {
-                const auto buffer_size_limit = size_add_or_max<1_uz>(
-                    buffer_type::good_size(capacity_limit)
-                );
-
-                if (current_capacity >= buffer_size_limit)
+                if (is_expected_small)
                 {
-                    if (is_expected_small)
-                    {
-                        _switch_to_static();
-                    }
-                    else
-                    {
-                        ok = _try_reallocate(expected_capacity);
-                    }
+                    _switch_to_static();
+                }
+                else
+                {
+                    ok = _try_reallocate(expected_capacity);
                 }
             }
         }

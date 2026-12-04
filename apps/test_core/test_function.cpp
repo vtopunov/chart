@@ -108,6 +108,7 @@ namespace debug_memory
 
 #include <core/unique_function.h>
 #include <core/view.h>
+#include <core/null.h>
 
 
 namespace

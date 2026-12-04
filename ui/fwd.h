@@ -23,8 +23,6 @@ namespace ui
 #endif
 
 #ifdef D_OS_ANDROID
-    using os::sensor_manager_handle_t;
-    using os::sensor_event_queue_handle_t;
     struct dummy_wndproc {};
     using wndproc_t = dummy_wndproc;
     constexpr wndproc_t def_window_proc{};
@@ -37,7 +35,7 @@ namespace ui
 
     using error_code_t = D_OS_WINDOWS_OR(dword_t, int);
     using event_result_t = ptrdiff_t;
-    using event_result_opt_t = D_OS_WINDOWS_OR(std::optional<event_result_t>, std::nullopt_t);
+    using event_result_opt_t = D_OS_WINDOWS_OR(std::optional<event_result_t>, dummy);
 
     static_assert(std::is_same_v<event_result_t, os::long_result_t>);
 

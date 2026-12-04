@@ -175,20 +175,6 @@ public:
         D_CHECK(try_reserve(new_count));
     }
 
-    [[nodiscard]]
-    static constexpr size_type good_size(size_type size) noexcept
-    {
-        if (_has_size(size)) [[likely]]
-        {
-            const auto temp_size_bytes = _size_bytes_aligned(size);
-            const auto good_size_bytes = mi_good_size(temp_size_bytes);
-            D_ASSERT(temp_size_bytes <= good_size_bytes);
-            return good_size_bytes / element_size;
-        }
-
-        return size;
-    }
-
 private:
     [[nodiscard]]
     static constexpr bool _has_size(size_type size) noexcept

@@ -7,7 +7,7 @@
 
 namespace ui
 {
-    inline constexpr auto invoke_event = ::invoke_if_exist_r_or_null<event_result_opt_t>;
+    inline constexpr invoke_if_exist_r_or_default_t<event_result_opt_t> invoke_event{};
 
 
     template<class T>
@@ -37,8 +37,7 @@ namespace ui
 
     inline constexpr nullcmdevent_result_t nullcmdevent_result{};
 
-    inline constexpr auto invoke_cmd_event = ::invoke_if_exist_r_or_null<nullcmdevent_result_t>;
-
+    inline constexpr invoke_if_exist_r_or_default_t<nullcmdevent_result_t> invoke_cmd_event{};
 
     template<class T>
     constexpr nullcmdevent_result_t do_cmd_event_match(T& p, const cmd_event& e) noexcept

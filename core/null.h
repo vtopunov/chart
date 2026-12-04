@@ -340,6 +340,7 @@ using private_detail_null::private_detail_null_type::null_t;
 using private_detail_null::private_detail_null_type::instance_null_t;
 using private_detail_null::private_detail_null_type::instance_null;
 using private_detail_null::private_detail_null_type::null_v;
+using private_detail_null::private_detail_null_type::instance_for_null_t;
 using private_detail_null::private_detail_null_type::instance_for_null;
 using private_detail_null::private_detail_has_value::has_value;
 using private_detail_null::private_detail_is_null::is_null;

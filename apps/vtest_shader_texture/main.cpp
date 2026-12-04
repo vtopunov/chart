@@ -16,10 +16,10 @@ namespace
     struct vertex_shader
     {
         static constexpr auto source = R"(
-            attribute vec2 a_position;
-            attribute vec2 a_texture;
+            in vec2 a_position;
+            in vec2 a_texture;
 
-            varying vec2 v_texture;
+            out vec2 v_texture;
 
             void main()
             {
@@ -76,20 +76,19 @@ namespace
     struct fragment_shader
     {
         static constexpr auto source = R"(
-            precision mediump float;
-
             uniform sampler2D s_texture;
             uniform sampler2D s_mix_texture;
-            varying vec2 v_texture;
+            in vec2 v_texture;
+            out vec4 fragColor;
 
             void main()
             {                
                 vec4 color;
                 vec4 mix_color;
 
-                color = texture2D(s_texture, v_texture);
-                mix_color = texture2D(s_mix_texture, v_texture);
-                gl_FragColor = color * (mix_color + 0.25);
+                color = texture(s_texture, v_texture);
+                mix_color = texture(s_mix_texture, v_texture);
+                fragColor = color * (mix_color + 0.25);
             }
         )"_frag_glsl;
 

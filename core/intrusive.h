@@ -65,7 +65,7 @@ constexpr void intrusive_unlink(const basic_intrusive_node<T> item) noexcept
 template<class T>
 constexpr void intrusive_reset_ref(basic_intrusive_node<T>& node) noexcept
 {
-    node = make_intrusive_cyclic_node(as_intrusive_value_pnode(std::addressof(node)));
+    node = make_intrusive_cyclic_node(as_intrusive_value_pnode(&node));
 }
 
 template<class T>
@@ -433,13 +433,13 @@ private:
     [[nodiscard]]
     constexpr pointer _p_root() noexcept
     {
-        return as_intrusive_value_pnode(std::addressof(root_));
+        return as_intrusive_value_pnode(&root_);
     }
 
     [[nodiscard]]
     constexpr const_pointer _p_root() const noexcept
     {
-        return as_intrusive_value_pnode(std::addressof(root_));
+        return as_intrusive_value_pnode(&root_);
     }
 
     template<class>

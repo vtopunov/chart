@@ -10,13 +10,11 @@ namespace shader_embed
         struct positioned_rectangle
         {
             static constexpr auto source = R"(
-                precision mediump float;
-
                 uniform vec2 u_position;
                 uniform vec2 u_size;
                 uniform vec2 u_viewport;
 
-                attribute vec2 a_frame;
+                in vec2 a_frame;
 
                 void main()
                 {
@@ -87,15 +85,12 @@ namespace shader_embed
         struct positioned_texture
         {
             static constexpr auto source = R"(
-                precision mediump float;
-
                 uniform vec2 u_position;
                 uniform vec2 u_size;
                 uniform vec2 u_viewport;
 
-                attribute vec2 a_frame;
-
-                varying vec2 v_texture;
+                in vec2 a_frame;
+                out vec2 v_texture;
 
                 void main()
                 {
@@ -114,13 +109,12 @@ namespace shader_embed
         struct default_color
         {
             static constexpr auto source = R"(
-                precision mediump float;
-
                 uniform vec4 u_color;
+                out vec4 fragColor;
 
                 void main()
                 {
-                    gl_FragColor = u_color;
+                    fragColor = u_color;
                 }
             )"_frag_glsl;
 
@@ -152,14 +146,13 @@ namespace shader_embed
         struct default_texture
         {
             static constexpr auto source = R"(
-                precision mediump float;
-
                 uniform sampler2D s_texture;
-                varying vec2 v_texture;
+                in vec2 v_texture;
+                out vec4 fragColor;
 
                 void main()
                 {
-                    gl_FragColor = texture2D(s_texture, v_texture);
+                    fragColor = texture(s_texture, v_texture);
                 }
             )"_frag_glsl;
 
@@ -191,15 +184,14 @@ namespace shader_embed
         struct inverted_texture
         {
             static constexpr auto source = R"(
-                precision mediump float;
-                
                 uniform sampler2D s_texture;
-                varying vec2 v_texture;
-                
+                in vec2 v_texture;
+                out vec4 fragColor;
+
                 void main()
                 {
-                    vec4 tex =  texture2D(s_texture, v_texture);
-                    gl_FragColor = vec4(1.0 - tex.rgb, tex.a);
+                    vec4 tex =  texture(s_texture, v_texture);
+                    fragColor = vec4(1.0 - tex.rgb, tex.a);
                 }
             )"_frag_glsl;
 
@@ -209,17 +201,16 @@ namespace shader_embed
         struct luminance_texture
         {
             static constexpr auto source = R"(
-                precision mediump float;
-
                 uniform vec4 u_color;
                 uniform sampler2D s_texture;
 
-                varying vec2 v_texture;
+                in vec2 v_texture;
+                out vec4 fragColor;
 
                 void main()
                 {
-                    vec4 tex = texture2D(s_texture, v_texture);
-                    gl_FragColor = vec4(u_color.rgb, u_color.a * tex.r);
+                    vec4 tex = texture(s_texture, v_texture);
+                    fragColor = vec4(u_color.rgb, u_color.a * tex.r);
                 }
             )"_frag_glsl;
 

@@ -52,7 +52,7 @@ namespace
         static const auto shaders = gl::create_program
         (
             R"(
-                attribute vec2 a_position;
+                in vec2 a_position;
                       
                 void main()
                 {
@@ -60,12 +60,12 @@ namespace
                 }
             )"_vert_glsl,
             R"(
-                precision mediump float;
                 uniform vec4 u_color;
+                out vec4 fragColor;
 
                 void main()
                 {
-                    gl_FragColor = u_color;
+                    fragColor = u_color;
                 }
            )"_frag_glsl
         ); 

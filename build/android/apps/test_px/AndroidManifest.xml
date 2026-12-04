@@ -5,13 +5,8 @@
         android:versionCode="1"
         android:versionName="1.0">
 
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_INTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_INTERNAL_STORAGE" />
-    
     <!-- This is the platform API where NativeActivity was introduced. -->
-    <uses-sdk android:minSdkVersion="9" android:targetSdkVersion="21"/>
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
 
     <!-- This .apk has no Java code itself, so set hasCode to false. -->
     <application android:label="$(ApplicationName)" android:hasCode="false">

@@ -1,5 +1,5 @@
 #include <core/reference_wrapper.h>
-
+#include <core/null.h>
 
 void test_reference_wrapper() noexcept
 {

@@ -42,10 +42,7 @@ namespace widget
             constexpr size_t min_limit{ 1024 };
             if (buffer_size_limit > min_limit)
             {
-                if (byte_buffer::good_size(size_bytes) < buffer_size_limit)
-                {
-                    buffer_.reset();
-                }
+                buffer_.reset();
             }
         }
     }

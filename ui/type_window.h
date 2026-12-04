@@ -13,8 +13,7 @@ namespace ui
     struct type_window_resource
     {
 #ifdef D_OS_ANDROID
-        sensor_manager_handle_t sensor_manager;
-        sensor_event_queue_handle_t sensor_event_queue;
+        bool ok;
 #else
         const wchar_t* handle;
 #endif
@@ -26,8 +25,7 @@ namespace ui
                 return
                 {
 #ifdef D_OS_ANDROID
-                    .sensor_manager{ nullptr },
-                    .sensor_event_queue{ nullptr }
+                    .ok{ false }
 #else
                     .handle{ nullptr }
 #endif
@@ -38,7 +36,7 @@ namespace ui
         [[nodiscard]]
         constexpr explicit operator bool() const noexcept
         {
-            return D_OS_ANDROID_OR(sensor_event_queue, handle);
+            return D_OS_ANDROID_OR(ok, handle);
         }
 
     };

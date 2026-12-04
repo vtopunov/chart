@@ -354,23 +354,12 @@ void android_main(android_app* state)
     state->onAppCmd = engine_handle_cmd;
     state->onInputEvent = engine_handle_input;
 
-    engine.sensorManager = ASensorManager_getInstance();
-
-    engine.sensorEventQueue = ASensorManager_createEventQueue
-    (
-        engine.sensorManager,
-        state->looper,
-        LOOPER_ID_USER,
-        nullptr,
-        nullptr
-    );
-
     for (;;)
     {
         int events;
         android_poll_source* source;
 
-        if (const auto ident = ALooper_pollAll(0, nullptr, &events, (void**)&source); ident >= 0)
+        if (const auto ident = ALooper_pollOnce(0, nullptr, &events, (void**)&source); ident >= 0)
         {
             if (source)
             {

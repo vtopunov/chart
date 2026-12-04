@@ -11,29 +11,28 @@ namespace ui
     using milliseconds = std::chrono::milliseconds;
 
 #ifdef D_OS_ANDROID
-    constexpr milliseconds infinite{ -1 };
+    inline constexpr milliseconds infinite{ -1 };
 
 #else
     static_assert(sizeof(milliseconds::rep) > 4);
-    constexpr milliseconds infinite{ 0xffffffffLL };
+    inline constexpr milliseconds infinite{ 0xffffffffLL };
 
 #endif
 
-    constexpr idle_event idle_event_v{};
 
     template<class T>
-    [[nodiscard]] auto do_idle(T& processor) noexcept
-        -> decltype(processor(idle_event_v))
+    [[nodiscard]] milliseconds do_idle(T&& processor) noexcept
     {
-        return processor(idle_event_v);
-    }
+        constexpr invoke_if_exist_r_or_t invoke_or_infinite_duration
+        {
+            []() noexcept
+            {
+                return infinite;
+            }
+        };
 
-    [[nodiscard]]
-    constexpr milliseconds do_idle(no_overload) noexcept
-    {
-        return infinite;
+        return invoke_or_infinite_duration(std::forward<T>(processor), default_v<ui::idle_event>);
     }
-
 
 #if defined(D_OS_WINDOWS)
     namespace private_detail_event_loop
@@ -173,7 +172,7 @@ namespace ui
             [[nodiscard]]
             D_FORCEINLINE bool poll(ui::milliseconds timeout) noexcept
             {
-                return ALooper_pollAll
+                return ALooper_pollOnce
                 (
                     narrow<int>(timeout.count()),
                     nullptr,

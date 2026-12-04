@@ -83,18 +83,25 @@ namespace vtest_move_and_zoom
         }
 
         {
-            std::default_random_engine content_generator{};
+            using default_gen_t = std::decay_t<decltype(std::invoke(std::declval<std::default_random_engine&>()))>;
+            static_assert(std::is_unsigned_v<default_gen_t>);
+            static constexpr auto alignment_gen = sizeof(default_gen_t);
+            static_assert(alignment_gen <= pixmap_t::buffer_type::alignment);
+            static constexpr bool alignment_gen_is_64bit = (8u == alignment_gen);
+            using random_engine = std::conditional_t<alignment_gen_is_64bit, std::mt19937_64, std::default_random_engine>;
+            using gen_t = std::conditional_t<alignment_gen_is_64bit, uint64_t, default_gen_t>;
 
-            for (auto line : tex_mem)
+            random_engine content_generator{};
+
+            const byte_buffer_view mem{ tex_mem };
+            auto it = mem.begin();
+            const auto end = it + size_align<alignment_gen>(mem.size());
+            for (; it < end; it += alignment_gen)
             {
-                const auto cend = line.cend();
-                for (auto it = line.begin(); it < cend; it += pixmap_t::alignment)
-                {
-                    const auto value = content_generator();
-                    static_assert(pixmap_t::alignment == sizeof(value));
-                    memcpy(it, &value, sizeof(value));
-                }
+                const auto value = narrow<gen_t>(content_generator());
+                memcpy(it, &value, alignment_gen);
             }
+            D_ASSERT(end == it);
         }
 
         auto texture = gl::create_texture2d(tex_mem);

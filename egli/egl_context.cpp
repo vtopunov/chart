@@ -299,15 +299,13 @@ namespace egli
             );
         }
 
-            if (r.surface) [[likely]]
+            if (r.surface && extensions.has("EGL_KHR_create_context"sv)) [[likely]]
             {
                 attributes_builder<D_OS_WINDOWS_OR(3u, 2u)> context_attributes;
 
-                if (extensions.has("EGL_KHR_create_context"sv))
-                {
-                    context_attributes.add(EGL_CONTEXT_MAJOR_VERSION_KHR, 2);
-                    context_attributes.add(EGL_CONTEXT_MINOR_VERSION_KHR, 0);
-                }
+                context_attributes.add(EGL_CONTEXT_MAJOR_VERSION_KHR, 3);
+                context_attributes.add(EGL_CONTEXT_MINOR_VERSION_KHR, 1);
+                
 
 #if defined(D_OS_WINDOWS)
                 if (extensions.has("EGL_ANGLE_create_context_client_arrays"sv))
@@ -322,12 +320,23 @@ namespace egli
 
                 if (r.context && make_current(r.display, r.surface, r.surface, r.context)) [[likely]]
                 {
+#if 0
+                    {
+                        const auto eglVersion = eglQueryString(r.display, EGL_VERSION);
+                        const auto glVersion = glGetString(GL_VERSION);
+                        D_ASSERT(eglVersion);
+                        D_ASSERT(glVersion);
+                    }
+#endif
+
                     gl_enable_transparent();
                 }
                 else
                 {
                     result.reset();
                 }
+
+                
 
             return result;
     }

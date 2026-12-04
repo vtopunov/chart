@@ -36,12 +36,6 @@ namespace private_detail_static_vector
 
         constexpr void swap(dummy_buffer&) noexcept
         {}
-
-        [[nodiscard]]
-        static constexpr size_type good_size(size_type size) noexcept
-        {
-            return size;
-        }
     };
 }
 
