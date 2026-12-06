@@ -9,16 +9,7 @@
 namespace ui
 {
     using milliseconds = std::chrono::milliseconds;
-
-#ifdef D_OS_ANDROID
-    inline constexpr milliseconds infinite{ -1 };
-
-#else
-    static_assert(sizeof(milliseconds::rep) > 4);
-    inline constexpr milliseconds infinite{ 0xffffffffLL };
-
-#endif
-
+    inline constexpr milliseconds infinite{ D_OS_WINDOWS_OR(0xffffffffLL, -1) };
 
     template<class T>
     [[nodiscard]] milliseconds do_idle(T&& processor) noexcept

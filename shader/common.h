@@ -122,37 +122,13 @@ namespace shader_common
     {
         namespace private_detail_interface_conversion
         {
-            struct empty_base_sample_type
-            {
-                std::byte dummy;
-            };
-
-            template<class Interface>
-            struct is_empty_base_helper
-            {
-                struct empty_base_test_type : Interface
-                {
-                    std::byte dummy;
-                };
-
-                static constexpr bool value
-                    = (sizeof(empty_base_test_type) == sizeof(empty_base_sample_type))
-                    && (alignof(empty_base_test_type) == alignof(empty_base_sample_type));
-            };
-
-            template<class T>
-            using is_empty_base = std::bool_constant<is_empty_base_helper<T>::value>;
-
-            template<class T>
-            inline constexpr bool is_empty_base_v = is_empty_base<T>::value;
-
             template<class Lib, class Interface>
             [[nodiscard]] constexpr const Lib& interface_to_library(const Interface& lib_interface) noexcept
             {
                 static_assert(is_unqualified_class_v<Lib>);
                 static_assert(is_unqualified_class_v<Interface>);
-                static_assert(is_empty_base_v<Interface>);
-                static_assert(!is_empty_base_v<Lib>);
+                static_assert(std::is_empty_v<Interface>);
+                static_assert(!std::is_empty_v<Lib>);
                 static_assert(std::is_base_of_v<Interface, Lib>);
                 static_assert(sizeof(Lib) >= sizeof(Interface));
                 static_assert(1_uz == ttypes_size_v<Interface>);

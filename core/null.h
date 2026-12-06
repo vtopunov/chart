@@ -125,7 +125,7 @@ namespace private_detail_null
             using type = decl_null_type_t<T>;
             static_assert(!std::is_const_v<T>);
             static_assert(!std::is_reference_v<T>);
-            static_assert(has_no_unique_address_v<type>);
+            static_assert(std::is_empty_v<type>);
             using is_null_constructible_constant_type = has_cref_cast<T, type>;
         };
 

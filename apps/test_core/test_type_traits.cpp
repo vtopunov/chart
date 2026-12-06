@@ -264,18 +264,6 @@ namespace
         D_ASSERT(!errno);
     }
 
-    void test_has_no_unique_address() noexcept
-    {
-        static_assert(has_no_unique_address_v<dummy>);
-        static_assert(has_no_unique_address_v<ttypes<char, long, int>>);
-        static_assert(has_no_unique_address_v<std::true_type>);
-        static_assert(!has_no_unique_address_v<bool>);
-        static_assert(!has_no_unique_address_v<char>);
-        static_assert(!has_no_unique_address_v<void*>);
-        static_assert(!has_no_unique_address_v<int>);
-        D_ASSERT(!errno);
-    }
-
     void test_is_address() noexcept
     {
         struct A
@@ -524,7 +512,6 @@ void test_type_traits() noexcept
     test_remove_enum();
     test_unsigned_or();
     test_add_const_pointer();
-    test_has_no_unique_address();
     test_is_address();
     test_has_qualifier();
     test_is_unqualified_class();

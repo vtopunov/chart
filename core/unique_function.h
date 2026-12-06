@@ -31,19 +31,25 @@ namespace private_detail_function
             const Vtbl trivial_alloc;
         };
 
-        inline constexpr auto no_destructor = [] (void*) noexcept
+        inline constexpr auto no_destructor = [] (void*) static noexcept
         {};
 
-        inline constexpr auto no_move_constructor = [] (void*, void* right) noexcept
+        inline constexpr auto no_move_constructor = [] (void*, void* right) static noexcept
         {
             return right;
         };
 
-        inline constexpr auto trivial_small_move_constructor = [] (void* small, void* right) noexcept
+        inline constexpr auto trivial_small_move_constructor = [] (void* small, void* right) static noexcept
         {
             D_ASSERT(is_newmem(small, right, nbyte_arch));
             memcpy(small, right, nbyte_arch);
             return small;
+        };
+
+        inline constexpr auto trivial_alloc_destructor = [] (void* left) static noexcept
+        {
+            D_ASSERT(nullptr != left);
+            ::mi_free(left);
         };
 
         inline constexpr default_memory_vtbl<unique_memory_vtbl> default_unique_memory_vtbl
@@ -60,11 +66,7 @@ namespace private_detail_function
             },
             .trivial_alloc
             {
-                [](void* left) noexcept
-                {
-                    D_ASSERT(nullptr != left);
-                    ::mi_free(left);
-                },
+                trivial_alloc_destructor,
                 default_unique_memory_vtbl.no_memory.move_constructor
             }
         };
@@ -89,9 +91,19 @@ namespace private_detail_function
         template<class T>
         struct small_unique_memory_destructor_value_type
         {
-            static constexpr auto value = [] (void* left) noexcept
+            static constexpr auto value = [] (void* left) static noexcept
             {
                 ::destroy_at(static_cast<const T*>(left));
+            };
+        };
+
+        template<class T>
+        struct alloc_destructor_value_type
+        {
+            static constexpr auto value = [] (void* left) static noexcept
+            {
+                ::destroy_at(static_cast<const T*>(left));
+                ::mi_free(left);
             };
         };
 
@@ -106,7 +118,7 @@ namespace private_detail_function
         template<class T>
         struct small_unique_move_constructor_value_type
         {
-            static constexpr auto value = [] (void* small, void* right) noexcept
+            static constexpr auto value = [] (void* small, void* right) static noexcept
             {
                 ::move_construct_at(static_cast<T*>(small), std::move(*static_cast<T*>(right)));
                 return small;
@@ -138,11 +150,7 @@ namespace private_detail_function
         template<class T>
         inline constexpr unique_memory_vtbl alloc_unique_memory_vtbl_v
         {
-            [](void* left) noexcept
-            {
-                ::destroy_at(static_cast<const T*>(left));
-                ::mi_free(left);
-            },
+            alloc_destructor_value_type<T>::value,
             default_unique_memory_vtbl.no_memory.move_constructor
         };
 
@@ -167,7 +175,7 @@ namespace private_detail_function
         template<class Fn>
         using is_no_memory_fn = std::disjunction<
             is_address<Fn>,
-            has_no_unique_address<Fn>
+            std::is_empty<Fn>
         >;
 
         template<class R, class... Args>

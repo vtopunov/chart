@@ -9,7 +9,7 @@
 template<class T>
 struct vec2 : tuple<T, T>
 {
-    static constexpr size_t extent{ has_no_unique_address_v<T> ? 1u : 2u };
+    static constexpr size_t extent{ std::is_empty_v<T> ? 1u : 2u };
 
     using value_type = T;
     using reference = T&;

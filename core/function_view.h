@@ -11,7 +11,7 @@ namespace private_detail_function
     namespace private_detail_fn_to_pvoid
     {
         template<class Fn>
-        [[nodiscard]] constexpr std::enable_if_t<std::negation_v<has_no_unique_address<std::remove_reference_t<Fn>>>, void*> fn_to_pvoid(Fn&& fn) noexcept
+        [[nodiscard]] constexpr std::enable_if_t<std::negation_v<std::is_empty<std::remove_reference_t<Fn>>>, void*> fn_to_pvoid(Fn&& fn) noexcept
         {
             if constexpr (is_address_v<Fn>)
             {
@@ -26,7 +26,7 @@ namespace private_detail_function
         }
 
         template<class Fn>
-        [[nodiscard]] constexpr std::enable_if_t<has_no_unique_address_v<std::remove_reference_t<Fn>>, uninitialized_t> fn_to_pvoid(Fn&&) noexcept
+        [[nodiscard]] constexpr std::enable_if_t<std::is_empty_v<std::remove_reference_t<Fn>>, uninitialized_t> fn_to_pvoid(Fn&&) noexcept
         {
             static_assert(std::is_trivially_default_constructible_v<Fn>);
             return uninitialized_v;
@@ -37,7 +37,7 @@ namespace private_detail_function
     {
         template<class Fn>
         [[nodiscard]] constexpr std::enable_if_t<std::conjunction_v<
-            std::negation<has_no_unique_address<Fn>>,
+            std::negation<std::is_empty<Fn>>,
             is_address<Fn>
         >, Fn> pvoid_to_fn(void* data) noexcept
         {
@@ -46,7 +46,7 @@ namespace private_detail_function
 
         template<class Fn>
         [[nodiscard]] constexpr std::enable_if_t<std::conjunction_v<
-            std::negation<has_no_unique_address<Fn>>,
+            std::negation<std::is_empty<Fn>>,
             std::negation<is_address<Fn>>
         >, std::add_lvalue_reference_t<std::remove_reference_t<Fn>> >
             pvoid_to_fn(void* data) noexcept
@@ -55,7 +55,7 @@ namespace private_detail_function
         }
 
         template<class Fn>
-        [[nodiscard]] constexpr std::enable_if_t<has_no_unique_address_v<Fn>, Fn> pvoid_to_fn(void*) noexcept
+        [[nodiscard]] constexpr std::enable_if_t<std::is_empty_v<Fn>, Fn> pvoid_to_fn(void*) noexcept
         {
             return {};
         }

@@ -10,15 +10,18 @@ namespace ui
 {
     namespace private_detail_event_loop
     {
-        void message_wait_for(milliseconds timeout) noexcept
+        void message_wait_for(const milliseconds timeout) noexcept
         {
-            static_assert(INFINITE == infinite.count());
-            
+            static_assert(sizeof(milliseconds::rep) > sizeof(dword_t));
+            static_assert(std::is_same_v<decltype(timeout), decltype(infinite)>);
+            static_assert(numeric_max_v<dword_t> == infinite.count());
+            static_assert(numeric_max_v<dword_t> == INFINITE);
+
             MsgWaitForMultipleObjectsEx
             (
                 0u,
                 nullptr,
-                narrow<dword_t>(std::min(infinite, timeout).count()),
+                clamp_cast<dword_t>(timeout.count()),
                 QS_ALLEVENTS,
                 MWMO_ALERTABLE
             );

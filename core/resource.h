@@ -16,7 +16,7 @@ public:
     using view_type = view_t<resource_type>;
     using resource_null_type = null_t<resource_type>;
     using null_type = std::conditional_t<
-        has_no_unique_address_v<resource_null_type>, resource_null_type, nullresource_t
+        std::is_empty_v<resource_null_type>, resource_null_type, nullresource_t
     >;
 
     static constexpr auto resource_null_value = null_v<resource_type>;

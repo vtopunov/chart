@@ -317,34 +317,6 @@ struct add_noexcept<function_pointer_t<R, Args...>>
 template<class T>
 using add_noexcept_t = typename add_noexcept<T>::type;
 
-namespace private_detail_type_traits
-{
-    namespace private_detail_has_no_unique_address
-    {
-        template<class Align, class T>
-        struct use_no_unique_address
-        {
-            Align padding;
-            D_NO_UNIQUE_ADDRESS std::remove_reference_t<T> value;
-        };
-
-        template<class Align, class T>
-        using test_use_no_unique_address = std::bool_constant<sizeof(use_no_unique_address<Align, T>) == sizeof(Align)>;
-
-        template<class T>
-        using has_no_unique_address_helper = std::conjunction<test_use_no_unique_address<void*, T>, test_use_no_unique_address<max_align_t, T> >;
-
-        template<class T>
-        using has_no_unique_address = conditional_op_or_t<std::is_class_v<T>, std::false_type, has_no_unique_address_helper, T>;
-
-        template<class T>
-        inline constexpr bool has_no_unique_address_v = has_no_unique_address<T>::value;
-    }
-}
-
-using private_detail_type_traits::private_detail_has_no_unique_address::has_no_unique_address;
-using private_detail_type_traits::private_detail_has_no_unique_address::has_no_unique_address_v;
-
 
 namespace private_detail_type_traits
 {

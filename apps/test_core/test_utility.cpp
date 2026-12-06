@@ -265,14 +265,10 @@ namespace
         static_assert(sizeof(OverAlignSmall) < sizeof(OverAlign));
         static_assert(test_no_unique_address(&OverAlignSmall::test));
         static_assert(!test_no_unique_address(&OverAlign::test));
-       
-        static_assert(has_no_unique_address_v<dummy>);
-        static_assert(!has_no_unique_address_v<errno_holder>);
 
         D_ASSERT(sizeof(OverAlignSmall) < sizeof(OverAlign));
         D_ASSERT(test_no_unique_address(&OverAlignSmall::test));
         D_ASSERT(!test_no_unique_address(&OverAlign::test));
-        
 
         D_ASSERT(!errno);
     }
