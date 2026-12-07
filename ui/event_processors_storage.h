@@ -36,11 +36,11 @@ namespace ui
         constexpr event_processors_storage() noexcept = default;
         D_DISABLE_COPYMOVE_CA(event_processors_storage);
 
-        static constexpr size_t static_size{ 8_uz };
+        static constexpr size_t static_size{ 8uz };
         using vector_type = small_vector<event_processor_note, static_size>;
         using back_vector_type = small_vector<event_processor_note>;
 
-        void destroy_processor(event_processor_resource processor) noexcept;
+        bool destroy_processor(event_processor_resource processor) noexcept;
 
         size_t close_window(window_handle_t window) noexcept;
 
@@ -120,7 +120,7 @@ namespace ui
             }
 
         private:
-            size_t counter_{ 0u };
+            size_t counter_{ 0uz };
         };
 
         recursive_lock lock_{};

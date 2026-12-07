@@ -241,7 +241,7 @@ void test_intrusive() noexcept
 
         fill_nodes_array(nodes);
 
-        for (size_t i_try = 0; i_try < 3u; ++i_try)
+        for (size_t i_try = 0; i_try < 3uz; ++i_try)
         {
             make_front_link_list();
 
@@ -251,7 +251,7 @@ void test_intrusive() noexcept
             }
         }
 
-        for (size_t i_try = 0; i_try < 3u; ++i_try)
+        for (size_t i_try = 0; i_try < 3uz; ++i_try)
         {
             make_back_link_list();
 
@@ -277,7 +277,7 @@ void test_intrusive() noexcept
 
             const auto random_erase = [&random_engine, &p_nodes] () noexcept
             {
-                std::uniform_int_distribution<size_t> index_distribution{ 0u, p_nodes.size() - 1u };
+                std::uniform_int_distribution<size_t> index_distribution{ 0uz, p_nodes.size() - 1uz };
                 const auto random_index = index_distribution(random_engine);
                 const auto p_node = p_nodes[random_index];
                 intrusive_unlink(*p_node);
@@ -285,7 +285,7 @@ void test_intrusive() noexcept
                 p_nodes.erase(std::next(p_nodes.cbegin(), random_index));
             };
 
-            for (size_t i_try = 0; i_try < 5u; ++i_try)
+            for (size_t i_try = 0; i_try < 5uz; ++i_try)
             {
                 fill_nodes_array(nodes);
                 make_front_link_list();
@@ -302,7 +302,7 @@ void test_intrusive() noexcept
                 }
             }
 
-            for (size_t i_try = 0; i_try < 5u; ++i_try)
+            for (size_t i_try = 0; i_try < 5uz; ++i_try)
             {
                 fill_nodes_array(nodes);
                 make_back_link_list();

@@ -61,8 +61,8 @@ namespace
             draw_text
             (
                 image,
-                (image.width() - tm.width) / 2u,
-                (image.height() + (tm.bottom - tm.top)) / 2u,
+                (image.width() - tm.width) / 2_npx,
+                (image.height() + (tm.bottom - tm.top)) / 2_npx,
                 face,
                 zsv_text
             );

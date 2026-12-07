@@ -32,7 +32,7 @@ static_assert(-1 == denominator_traits<dynamic_denominator>::fraction_width);
 template<denomi_t UDen, class T>
 [[nodiscard]] constexpr bool has_denominator_mul(const T num) noexcept
 {
-    static_assert(UDen > 0u);
+    static_assert(UDen > 0ull);
     static_assert(std::is_integral_v<T>);
     static_assert(sizeof(T) <= sizeof(denomi_t));
 

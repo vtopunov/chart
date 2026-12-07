@@ -82,7 +82,7 @@ protected:
         size_type count;
     };
 
-    static constexpr memory_location nullmem_location{ .data{ nullptr }, .count{ 0_uz } };
+    static constexpr memory_location nullmem_location{ .data{ nullptr }, .count{ 0uz } };
 
     constexpr explicit buffer_void_base(memory_location mem) noexcept
         : mem_{ mem }
@@ -121,10 +121,10 @@ public:
 
     static constexpr auto element_size = ElementSize;
     static constexpr auto alignment = Alignment;
-    static_assert(0u < element_size);
-    static_assert(0u < alignment);
-    static constexpr auto rem_alignment = alignment - 1u;
-    static_assert(0u == (alignment & rem_alignment));
+    static_assert(0uz < element_size);
+    static_assert(0uz < alignment);
+    static constexpr auto rem_alignment = alignment - 1uz;
+    static_assert(0uz == (alignment & rem_alignment));
 
     constexpr basic_buffer_void_collection() noexcept = default;
 
@@ -283,15 +283,15 @@ public:
     [[nodiscard]]
     constexpr const_reference cfront() const noexcept
     {
-        D_ASSERT(0u < size());
+        D_ASSERT(0uz < size());
         return *cdata();
     }
 
     [[nodiscard]]
     constexpr const_reference cback() const noexcept
     {
-        D_ASSERT(0u < size());
-        return cdata()[size() - 1u];
+        D_ASSERT(0uz < size());
+        return cdata()[size() - 1uz];
     }
 
     [[nodiscard]]

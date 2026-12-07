@@ -28,7 +28,7 @@ int main() noexcept
         }
 
         std::wcout << L"Поиск устройств Bluetooth: last error = " << GetLastError() << std::endl;
-        size_t n_device{ 0u };
+        size_t n_device{ 0uz };
         for (const auto& dev_info : bluetooth::device_search
             {
                 .timeout_multiplier{ 3 },

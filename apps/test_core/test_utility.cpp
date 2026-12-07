@@ -131,15 +131,15 @@ namespace
         template<size_t aling>
         void test_size_aling() noexcept
         {
-            constexpr auto stop = 0x10000_uz;
+            constexpr auto stop = 0x10000uz;
 
-            static_assert(size_align<aling>(0_uz) == 0_uz);
+            static_assert(size_align<aling>(0uz) == 0uz);
 
-            for (size_t aligned = 0; aligned <= stop; )
+            for (size_t aligned = 0uz; aligned <= stop; )
             {
                 const auto next_aligned = aligned + aling;
 
-                for (size_t unaligned = aligned + 1u; unaligned <= next_aligned; ++unaligned)
+                for (size_t unaligned = aligned + 1uz; unaligned <= next_aligned; ++unaligned)
                 {
                     D_ASSERT(size_align<aling>(unaligned) == next_aligned);
                 }
@@ -153,18 +153,18 @@ namespace
     {
         using namespace private_detail_test_size_type;
 
-        test_size_aling<1_uz>();
-        test_size_aling<2_uz>();
-        test_size_aling<4_uz>();
-        test_size_aling<8_uz>();
-        test_size_aling<16_uz>();
+        test_size_aling<1uz>();
+        test_size_aling<2uz>();
+        test_size_aling<4uz>();
+        test_size_aling<8uz>();
+        test_size_aling<16uz>();
     }
 
     namespace private_detail_test_u_swap
     {
-        constexpr size_t swap_S0_S0{ 1u << 0 };
-        constexpr size_t swap_S1_S0{ 1u << 1 };
-        constexpr size_t swap_S1_S1{ 1u << 2 };
+        constexpr size_t swap_S0_S0{ 1uz << 0 };
+        constexpr size_t swap_S1_S0{ 1uz << 1 };
+        constexpr size_t swap_S1_S1{ 1uz << 2 };
 
 
         struct S0
@@ -195,7 +195,7 @@ namespace
     {
         using namespace private_detail_test_u_swap;
 
-        size_t ctx{ 0u };
+        size_t ctx{ 0uz };
         S0 s0{ ctx };
         S1 s1{ ctx };
 
@@ -361,12 +361,12 @@ namespace
 
     void test_construct_at() noexcept
     {
-        std::array<int, 2u> arr{};
+        std::array<int, 2uz> arr{};
         int value{};
-        D_ASSERT(0 == arr[0]);
+        D_ASSERT(0 == arr[0uz]);
         ::construct_at(std::addressof(arr), 123);
-        D_ASSERT(123 == arr[0]);
-        D_ASSERT(0 == arr[1]);
+        D_ASSERT(123 == arr[0uz]);
+        D_ASSERT(0 == arr[1uz]);
         D_ASSERT(0 == value);
         ::construct_at(std::addressof(value), 123.33);
         D_ASSERT(123 == value);

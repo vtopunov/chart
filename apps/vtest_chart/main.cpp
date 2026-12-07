@@ -10,7 +10,7 @@
 
 namespace
 {
-    constexpr auto n_points = 1000_uz;
+    constexpr auto n_points = 1000uz;
 
     constexpr auto abscissa = [] () noexcept
     {
@@ -18,7 +18,7 @@ namespace
         constexpr auto abscissa_max = static_cast<real_t>(7.0 * pi);
         return lerp
         (
-            0_uz, n_points - 1_uz,
+            0uz, n_points - 1uz,
             -abscissa_max, abscissa_max
         );
     }();
@@ -45,19 +45,19 @@ namespace
 
         widget::button b_plot
         {
-            .geometry{ button_geometry<0u> },
+            .geometry{ button_geometry<0uz> },
             .text{ u8"Построить" }
         };
 
         widget::button b_clear
         {
-            .geometry{ button_geometry<1u> },
+            .geometry{ button_geometry<1uz> },
             .text{ u8"Очистить" }
         };
 
         widget::button b_exit
         {
-            .geometry{ button_geometry<2u> },
+            .geometry{ button_geometry<2uz> },
             .text{ u8"Выход" }
         };
 
@@ -97,7 +97,7 @@ namespace
             {
                 if (polyline0.points.try_reserve(n_points) && polyline1.points.try_reserve(n_points)) [[likely]]
                 {
-                    for (size_t i = 0u; i < n_points; ++i)
+                    for (size_t i = 0uz; i < n_points; ++i)
                     {
                         const auto x = abscissa(i);
                         const auto y = sin(x);

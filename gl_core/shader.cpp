@@ -122,10 +122,10 @@ namespace gl
             std::string_view test_name
         ) noexcept
         {
-            constexpr size_t name_buffer_static_size{ 4u * nbyte_arch };
+            constexpr size_t name_buffer_static_size{ 4uz * nbyte_arch };
 
             small_vector<char, name_buffer_static_size> name_buffer{};
-            name_buffer.reserve(test_name.size() + 2u);
+            name_buffer.reserve(test_name.size() + 2uz);
 
             GLsizei name_size{ 0 };
             GLenum type_id{ 0 };
@@ -148,7 +148,7 @@ namespace gl
                 narrow<size_t>(name_size)
             };
 
-            const auto test0 = (size == 1u);
+            const auto test0 = (size == 1uz);
             const auto test1 = test0 && (type_id == to_underlying(test_typeid));
             const auto test2 = test1 && (name == test_name);
 

@@ -68,7 +68,7 @@ namespace
         static_assert(std::is_same_v<decltype(b.cfront()), const ValueType&>);
         static_assert(std::is_same_v<decltype(b.back()), ValueType&>);
         static_assert(std::is_same_v<decltype(b.cback()), const ValueType&>);
-        static_assert(std::is_same_v<decltype(b[0u]), ValueType&>);
+        static_assert(std::is_same_v<decltype(b[0uz]), ValueType&>);
         static_assert(std::is_same_v<decltype(b.begin()), ValueType*>);
         static_assert(std::is_same_v<decltype(b.cbegin()), const ValueType*>);
         static_assert(std::is_same_v<decltype(b.end()), ValueType*>);
@@ -202,7 +202,7 @@ namespace
         using decayed_value_type = std::decay_t<std::remove_pointer_t<std::decay_t<decltype(std::data(c))>>>;
         if constexpr (std::is_same_v<decayed_value_type, void>)
         {
-            return 1u;
+            return 1uz;
         }
         else
         {
@@ -329,30 +329,30 @@ void test_buffer_view() noexcept
     static_assert(std::is_trivially_copyable_v<byte_buffer_view>);
 
     {
-        static_assert(1_uz == sizeof_v<void>);
-        static_assert(1_uz == sizeof_v<std::byte>);
-        static_assert(4_uz == sizeof_v<std::int32_t>);
+        static_assert(1uz == sizeof_v<void>);
+        static_assert(1uz == sizeof_v<std::byte>);
+        static_assert(4uz == sizeof_v<std::int32_t>);
     }
 
     {
         struct sbv
         {
-            size_t size_bytes() const noexcept { return 321u; }
+            size_t size_bytes() const noexcept { return 321uz; }
         };
 
         struct sv
         {
-            size_t size() const noexcept { return 123u; }
+            size_t size() const noexcept { return 123uz; }
         };
 
         struct dv
         {
-            using value_type = std::array<char, 11_uz>;
+            using value_type = std::array<char, 11uz>;
         };
 
         struct ddv
         {
-            using v_t = std::array<char, 15_uz>;
+            using v_t = std::array<char, 15uz>;
             const v_t* data() const noexcept { return nullptr; }
         };
 

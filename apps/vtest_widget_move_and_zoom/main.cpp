@@ -21,7 +21,7 @@ namespace
     public:
         bool operator () (widget::viewport_event<> e) noexcept
         {
-            texture_ = make_test_lumpixmap_texture(e.viewport() / 4u);
+            texture_ = make_test_lumpixmap_texture(e.viewport() / 4_npx);
             if (!texture_)
             {
                 return false;

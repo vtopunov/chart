@@ -55,7 +55,7 @@ namespace
     static constexpr auto dummy_pu2 = &(dummy_uniforms_exports::u2);
     static constexpr auto dummy_pu3 = &(dummy_uniforms_exports::u3);
 
-    static constexpr std::array<const shader_export::uniform_base*, 4u> dummy_uniforms_v
+    static constexpr std::array<const shader_export::uniform_base*, 4uz> dummy_uniforms_v
     {
         {
             dummy_pu0,
@@ -98,10 +98,10 @@ int main() noexcept
     static_assert(shader_common::is_not_uniform_v<shader_export::frame>);
 
     static_assert(std::is_same_v<ttypes<>, shader_common::export_pack_variables_t<dummy_exports_pack> >);
-    static_assert(0_uz == shader_common::count_of_for_v<shader_common::is_sampler, dummy_exports_pack>);
-    static_assert(0_uz == shader_common::count_of_for_v<shader_common::has_indexed_location, dummy_exports_pack>);
-    static_assert(0_uz == shader_common::count_of_for_v<shader_common::is_not_uniform, dummy_exports_pack>);
-    static_assert(0_uz == shader_common::count_of_locations_v<dummy_exports_pack>);
+    static_assert(0uz == shader_common::count_of_for_v<shader_common::is_sampler, dummy_exports_pack>);
+    static_assert(0uz == shader_common::count_of_for_v<shader_common::has_indexed_location, dummy_exports_pack>);
+    static_assert(0uz == shader_common::count_of_for_v<shader_common::is_not_uniform, dummy_exports_pack>);
+    static_assert(0uz == shader_common::count_of_locations_v<dummy_exports_pack>);
 
     {
         using namespace shader_common::private_detail_shader_common::private_detail_interface_conversion;
@@ -126,10 +126,10 @@ int main() noexcept
     static_assert(dummy_pu2 == dummy_uniforms_v[2]);
     static_assert(dummy_pu3 == dummy_uniforms_v[3]);
 
-    static_assert(0_uz == find_n(make_span(dummy_uniforms_v), dummy_pu0));
-    static_assert(1_uz == find_n(make_span(dummy_uniforms_v), dummy_pu1));
-    static_assert(2_uz == find_n(make_span(dummy_uniforms_v), dummy_pu2));
-    static_assert(3_uz == find_n(make_span(dummy_uniforms_v), dummy_pu3));
+    static_assert(0uz == find_n(make_span(dummy_uniforms_v), dummy_pu0));
+    static_assert(1uz == find_n(make_span(dummy_uniforms_v), dummy_pu1));
+    static_assert(2uz == find_n(make_span(dummy_uniforms_v), dummy_pu2));
+    static_assert(3uz == find_n(make_span(dummy_uniforms_v), dummy_pu3));
 
     static_assert(dummy_pu0 == &std::get<0>(dummy_uniform_tuple_v));
     static_assert(dummy_pu1 == &std::get<1>(dummy_uniform_tuple_v));

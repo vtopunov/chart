@@ -99,17 +99,6 @@ inline constexpr struct
 #endif
 
 
-constexpr size_t operator ""_uz(unsigned long long value) noexcept
-{
-    return value;
-}
-
-constexpr ptrdiff_t operator ""_z(unsigned long long value) noexcept
-{
-    return value;
-}
-
-
 template<class R, class... Args>
 using function_pointer_t = R(*) (Args...);
 
@@ -125,9 +114,9 @@ constexpr size_t nbyte_arch{ sizeof(void*) };
 static_assert(nbyte_arch == sizeof(size_t));
 static_assert(nbyte_arch == sizeof(ptrdiff_t));
 
-inline constexpr denomi_t dynamic_denominator{ 0u };
+inline constexpr denomi_t dynamic_denominator{ 0ull };
 inline constexpr size_t dynamic_extent{ SIZE_MAX };
-inline constexpr size_t small_size_mini{ 4u * nbyte_arch };
+inline constexpr size_t small_size_mini{ 4uz * nbyte_arch };
 
 template<size_t L, size_t R>
 inline constexpr size_t max_size_v = (L < R) ? R : L;
@@ -226,18 +215,18 @@ using buffer = basic_buffer<T, align_arch_v<A> >;
 using byte_buffer_view = basic_buffer_view<std::byte>;
 using const_byte_buffer_view = basic_buffer_view<const std::byte>;
 using byte_buffer = buffer<std::byte>;
-static_assert(1_uz == sizeof(std::byte));
+static_assert(1uz == sizeof(std::byte));
 static_assert(nbyte_arch >= alignof(std::byte));
 
 
-inline constexpr auto rgba_color_extent = 4_uz;
+inline constexpr auto rgba_color_extent = 4uz;
 
 using argb_t = uint32_t;
 using luminance_t = uint8_t;
 using luminancef_t = realf_t;
 static_assert(sizeof(argb_t) == rgba_color_extent);
-static_assert(sizeof(luminance_t) == 1_uz);
-static_assert(sizeof(luminancef_t) == 4_uz);
+static_assert(sizeof(luminance_t) == 1uz);
+static_assert(sizeof(luminancef_t) == 4uz);
 
 template<class T>
 using basic_rgba_color_view = span<const T, rgba_color_extent>;

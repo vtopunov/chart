@@ -85,7 +85,7 @@ void test_context() noexcept
 
         {
             using main_widgets_t = widgets_t<main_widget>;
-            static_assert(4u == ttypes_size_v<main_widgets_t>);
+            static_assert(4uz == ttypes_size_v<main_widgets_t>);
             static_assert(ttypes_has_type_v<main_widget, main_widgets_t>);
             static_assert(ttypes_has_type_v<widget0, main_widgets_t>);
             static_assert(ttypes_has_type_v<widget1, main_widgets_t>);
@@ -95,7 +95,7 @@ void test_context() noexcept
 
         {
             using context0_t = widget::context_t<widget0>;
-            static_assert(4u == ttypes_size_v<context0_t>);
+            static_assert(4uz == ttypes_size_v<context0_t>);
             
             static_assert(ttypes_has_type_v<widget::windowrefwrap_t, context0_t>);
             static_assert(ttypes_has_type_v<shader<0>, context0_t>);
@@ -108,7 +108,7 @@ void test_context() noexcept
 
         {
             using context1_t = widget::context_t<widget1>;
-            static_assert(4u == ttypes_size_v<context1_t>);
+            static_assert(4uz == ttypes_size_v<context1_t>);
             static_assert(ttypes_has_type_v<widget::windowrefwrap_t, context1_t>);
             static_assert(ttypes_has_type_v<shader<1>, context1_t>);
             static_assert(ttypes_has_type_v<shader<2>, context1_t>);
@@ -121,7 +121,7 @@ void test_context() noexcept
 
         {
             using context_t = widget::context_t<main_widget>;
-            static_assert(6u == ttypes_size_v<context_t>);
+            static_assert(6uz == ttypes_size_v<context_t>);
             static_assert(ttypes_has_type_v<widget::windowrefwrap_t, context_t>);
             static_assert(ttypes_has_type_v<shader<0>, context_t>);
             static_assert(ttypes_has_type_v<shader<1>, context_t>);

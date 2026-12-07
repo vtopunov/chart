@@ -301,10 +301,10 @@ template<class Target, class Source>
         {
             return
             {
-                .r{ to_target_luminance(src[0u]) },
-                .g{ to_target_luminance(src[1u]) },
-                .b{ to_target_luminance(src[2u]) },
-                .a{ to_target_luminance(src[3u]) }
+                .r{ to_target_luminance(src[0uz]) },
+                .g{ to_target_luminance(src[1uz]) },
+                .b{ to_target_luminance(src[2uz]) },
+                .a{ to_target_luminance(src[3uz]) }
             };
         }
         else

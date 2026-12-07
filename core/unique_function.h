@@ -426,7 +426,7 @@ namespace private_detail_function
             }
 
         private:
-            static_assert((2u * nbyte_arch) == sizeof(view_type));
+            static_assert((2uz * nbyte_arch) == sizeof(view_type));
             view_type view_;
             std::byte small_[nbyte_arch];
             unique_memory_pvtbl_t pvtbl_;
@@ -483,7 +483,7 @@ namespace private_detail_function
         };
 
         static_assert(small_size_mini == sizeof(unique_function<void()>));
-        static_assert((4u * nbyte_arch) == small_size_mini);
+        static_assert((4uz * nbyte_arch) == small_size_mini);
     }
 }
 

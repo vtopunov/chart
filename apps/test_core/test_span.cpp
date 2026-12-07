@@ -68,12 +68,12 @@ namespace
     void test_ccarray_to_cspanarray() noexcept
     {
         constexpr int cv3[]{ 1, 2, 3 };
-        span<const int, 3u> csv3{ cv3 };
+        span<const int, 3uz> csv3{ cv3 };
         D_ASSERT(csv3.data() == std::data(cv3));
         D_ASSERT(csv3.size() == std::size(cv3));
 
         constexpr int cv4[]{ 1, 2, 3, 4 };
-        span<const int, 4u> csv4;
+        span<const int, 4uz> csv4;
         csv4 = cv4;
         D_ASSERT(csv4.data() == std::data(cv4));
         D_ASSERT(csv4.size() == std::size(cv4));
@@ -91,15 +91,15 @@ namespace
     {
         int v3[]{ 1, 2, 3 };
         span<const int, 3u> csv3{ v3 };
-        span<int, 3u> sv3{ v3 };
+        span<int, 3uz> sv3{ v3 };
         D_ASSERT(csv3.data() == std::data(v3));
         D_ASSERT(csv3.size() == std::size(v3));
         D_ASSERT(sv3.data() == std::data(v3));
         D_ASSERT(sv3.size() == std::size(v3));
 
         int v4[]{ 1, 2, 3, 4 };
-        span<const int, 4u> csv4;
-        span<int, 4u> sv4;
+        span<const int, 4uz> csv4;
+        span<int, 4uz> sv4;
         csv4 = v4;
         sv4 = v4;
         D_ASSERT(csv4.data() == std::data(v4));
@@ -128,7 +128,7 @@ namespace
         }
 
         {
-            constexpr size_t extent = 3u;
+            constexpr size_t extent = 3uz;
 
             {
                 {
@@ -230,7 +230,7 @@ namespace
     void test_span_algorithm() noexcept
     {
         static constexpr int cv8[]{ 1, 2, 3, 4, 5, 6, 7, 8 };
-        static_assert(0u == (std::size(cv8) % 2));
+        static_assert(0uz == (std::size(cv8) % 2));
 
         std::vector<int> v(std::size(cv8), -1);
         D_ASSERT(v.size() == std::size(cv8));
@@ -241,7 +241,7 @@ namespace
         D_ASSERT(v.size() == std::size(cv8));
         D_ASSERT(!memcmp(v.data(), std::data(cv8), std::size(cv8)));
 
-        constexpr auto half_size = std::size(cv8) / 2u;
+        constexpr auto half_size = std::size(cv8) / 2uz;
         copy(make_span(std::as_const(v)).last(half_size), v.begin());
         D_ASSERT(!memcmp(v.data(), v.data() + half_size, half_size));
         v.assign(std::cbegin(cv8), std::cend(cv8));

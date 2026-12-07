@@ -55,7 +55,7 @@ namespace ui
         [[nodiscard]]
         constexpr siblings_window roots(const window_set& c) noexcept
         {
-            return { 0u, std::addressof(c), nullptr };
+            return { 0uz, std::addressof(c), nullptr };
         }
 
         [[nodiscard]]

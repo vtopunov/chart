@@ -75,7 +75,7 @@ void test_tuple() noexcept
         static_assert(ceil_size > sizeof(my_function));
 
         small_vector<function_header> data{};
-        data.reserve(ceil_size + 1u);
+        data.reserve(ceil_size + 1uz);
         data.emplace_back();
         memcpy(std::data(data.front().data), &fn, sizeof(fn));
         D_ASSERT(data.size());

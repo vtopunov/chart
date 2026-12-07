@@ -34,7 +34,7 @@ namespace
         const auto w_image_space = png.width() + sep;
         const auto h_image_space = png.height() + sep;
 
-        pixmap<rgba_color> gallery{ 3u * w_image_space + sep, 3u * h_image_space + sep };
+        pixmap<rgba_color> gallery{ 3_npx * w_image_space + sep, 3_npx * h_image_space + sep };
         if (!gallery)
         {
             e_debug("out of memory");

@@ -206,15 +206,15 @@ public:
     [[nodiscard]]
     constexpr const_reference cfront() const noexcept
     {
-        D_ASSERT(0u < size());
+        D_ASSERT(0uz < size());
         return *cdata();
     }
 
     [[nodiscard]]
     constexpr const_reference cback() const noexcept
     {
-        D_ASSERT(0u < size_);
-        return cdata()[size_ - 1u];
+        D_ASSERT(0uz < size_);
+        return cdata()[size_ - 1uz];
     }
 
     [[nodiscard]]
@@ -243,7 +243,7 @@ public:
 
 private:
     void_pointer data_{ nullptr };
-    size_type size_{ 0u };
+    size_type size_{ 0uz };
 };
 
 template<class T, class U>

@@ -43,8 +43,8 @@ namespace os
     using long_parameter_t = ptrdiff_t;
     using long_result_t = ptrdiff_t;
 
-    static_assert(2u == sizeof(word_t));
-    static_assert(4u == sizeof(dword_t));
+    static_assert(2uz == sizeof(word_t));
+    static_assert(4uz == sizeof(dword_t));
 }
 
 

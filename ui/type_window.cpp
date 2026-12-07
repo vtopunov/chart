@@ -38,7 +38,7 @@ namespace ui
         }
 
         template<class UniqueId>
-        constexpr auto unqiue_name_max_size_v = 2u * sizeof(UniqueId) + 1u;
+        constexpr auto unqiue_name_max_size_v = 2uz * sizeof(UniqueId) + 1uz;
 
         template<class UniqueId, class Char>
         constexpr basic_zstring_view<Char> unique_name(UniqueId id, Char(&buffer)[unqiue_name_max_size_v<UniqueId>]) noexcept
@@ -56,7 +56,7 @@ namespace ui
                     '8', '9', 'a', 'b',
                     'c', 'd', 'e', 'f'
                 };
-                static_assert(16_uz == std::size(hexchars));
+                static_assert(16uz == std::size(hexchars));
 
                 *--pname = hexchars[id & 0xfu];
             }

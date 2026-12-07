@@ -11,8 +11,8 @@ namespace
     {
         return
         {
-            to_point2d(mainwindow_sizes / 4u),
-            mainwindow_sizes / 2u
+            to_point2d(mainwindow_sizes / 4_npx),
+            mainwindow_sizes / 2_npx
         };
     }
 

@@ -20,7 +20,7 @@ void test_file_mmap() noexcept
 
     value_type content[1024]{};
     constexpr auto content_size = sizeof(content);
-    constexpr auto number_of_tests = 256_uz;
+    constexpr auto number_of_tests = 256uz;
     
     for ( size_t i = 0; i < number_of_tests; ++i )
     {

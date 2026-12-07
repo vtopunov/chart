@@ -164,7 +164,7 @@ namespace egli
         template<size_t max_num_of_attributes>
         class attributes_builder
         {
-            static constexpr size_t static_size{ 2u * max_num_of_attributes + 1u };
+            static constexpr size_t static_size{ 2uz * max_num_of_attributes + 1uz };
 
         public:
             using value_type = EGLint;
@@ -279,7 +279,7 @@ namespace egli
 
         if (config) [[likely]]
         {
-            attributes_builder<D_OS_WINDOWS_OR(2u, 1u)> surface_attributes;
+            attributes_builder<D_OS_WINDOWS_OR(2uz, 1uz)> surface_attributes;
 
 #if defined(D_OS_WINDOWS)
             surface_attributes.add(EGL_DIRECT_COMPOSITION_ANGLE, EGL_TRUE);
@@ -301,7 +301,7 @@ namespace egli
 
             if (r.surface && extensions.has("EGL_KHR_create_context"sv)) [[likely]]
             {
-                attributes_builder<D_OS_WINDOWS_OR(3u, 2u)> context_attributes;
+                attributes_builder<D_OS_WINDOWS_OR(3uz, 2uz)> context_attributes;
 
                 context_attributes.add(EGL_CONTEXT_MAJOR_VERSION_KHR, 3);
                 context_attributes.add(EGL_CONTEXT_MINOR_VERSION_KHR, 1);

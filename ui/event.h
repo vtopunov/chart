@@ -87,13 +87,13 @@ namespace ui
         [[nodiscard]]
         constexpr size_t _index() const noexcept
         {
-            return 0u;
+            return 0uz;
         }
 
         [[nodiscard]]
         constexpr size_t _size() const noexcept
         {
-            return 1u;
+            return 1uz;
         }
 
     private:

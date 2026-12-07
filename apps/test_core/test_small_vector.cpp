@@ -10,7 +10,7 @@ namespace
     {
         using counter_t = uint16_t;
         static constexpr auto max_copies = std::numeric_limits<counter_t>::max();
-        static constexpr size_t max_values{ 16384_uz };
+        static constexpr size_t max_values{ 16384uz };
 
         ptrdiff_t max_id{ 0 };
         counter_t all_copies[max_values]{};
@@ -57,7 +57,7 @@ namespace
         constexpr bool equal(const collector& right) const  noexcept
         {
             return right.max_id == max_id &&
-                !memcmp(all_copies, right.all_copies, (max_id + 1u) * sizeof(counter_t));
+                !memcmp(all_copies, right.all_copies, (max_id + 1uz) * sizeof(counter_t));
         }
 
         ~collector() noexcept
@@ -247,8 +247,8 @@ namespace
             static_assert(std::is_same_v<decltype(c_small_v.back()), test_const_reference>);
             static_assert(std::is_same_v<decltype(mut_small_v.front()), test_reference>);
             static_assert(std::is_same_v<decltype(mut_small_v.back()), test_reference>);
-            static_assert(std::is_same_v<decltype(c_small_v[0u]), test_const_reference>);
-            static_assert(std::is_same_v<decltype(mut_small_v[0u]), test_reference>);
+            static_assert(std::is_same_v<decltype(c_small_v[0uz]), test_const_reference>);
+            static_assert(std::is_same_v<decltype(mut_small_v[0uz]), test_reference>);
 
             if (size)
             {
@@ -260,10 +260,10 @@ namespace
                 D_ASSERT(&c_small_v.back() == back_ptr);
                 D_ASSERT(&mut_small_v.front() == data);
                 D_ASSERT(&mut_small_v.back() == back_ptr);
-                D_ASSERT(&c_small_v[0u] == data);
-                D_ASSERT(&c_small_v[size - 1u] == back_ptr);
-                D_ASSERT(&mut_small_v[0u] == data);
-                D_ASSERT(&mut_small_v[size - 1u] == back_ptr);
+                D_ASSERT(&c_small_v[0uz] == data);
+                D_ASSERT(&c_small_v[size - 1uz] == back_ptr);
+                D_ASSERT(&mut_small_v[0uz] == data);
+                D_ASSERT(&mut_small_v[size - 1uz] == back_ptr);
             }
 
             D_ASSERT(size == test_.size());
@@ -337,7 +337,7 @@ namespace
 
             test_.reserve(size0 + count);
 
-            for (size_t i = 0u; i < count; ++i)
+            for (size_t i = 0uz; i < count; ++i)
             {
                 const auto value = generate_unique();
 
@@ -346,7 +346,7 @@ namespace
 
                 D_ASSERT(small_value_ref == big_value_ref);
 
-                const auto size = size0 + i + 1u;
+                const auto size = size0 + i + 1uz;
                 D_ASSERT(size == small_v_.size());
                 test_is_static(is_static0 && size <= static_size);
                 test_state();
@@ -465,7 +465,7 @@ namespace
                     test_.clear();
                     test_ = std::move(v.test_);
 
-                    D_ASSERT(v.small_v_.size() == 0u);
+                    D_ASSERT(v.small_v_.size() == 0uz);
                     D_ASSERT(v.small_v_.data() != data);
                     D_ASSERT(v.small_v_.data() != v_data);
                     D_ASSERT(v.small_v_.is_static());
@@ -648,7 +648,7 @@ namespace
                 test_.shrink_to_fit();
 
                 D_ASSERT(data != small_v_.data());
-                D_ASSERT(0u == small_v_.size());
+                D_ASSERT(0uz == small_v_.size());
                 D_ASSERT(capacity != small_v_.capacity());
                 D_ASSERT(data == res_buffer.data());
                 D_ASSERT(capacity == res_buffer.size());
@@ -660,7 +660,7 @@ namespace
 
         void test_attach_buffer() noexcept
         {
-            buffer_type buf{ 3u * small_v_.capacity() };
+            buffer_type buf{ 3uz * small_v_.capacity() };
             D_ASSERT(buf);
 
             const auto new_data = buf.data();
@@ -676,7 +676,7 @@ namespace
     template<class T, class TestT>
     struct tests
     {
-        static constexpr size_t n_static{ 16_uz };
+        static constexpr size_t n_static{ 16uz };
 
         using test_type = vector_test<T, TestT, n_static>;
         using buffer_type = typename test_type::buffer_type;
@@ -723,19 +723,19 @@ namespace
             test.fill(n_static + 2);
         };
 
-        static constexpr auto capacity_growth0 = optimal_memory_growth(n_static + 1_uz);
+        static constexpr auto capacity_growth0 = optimal_memory_growth(n_static + 1uz);
         static constexpr auto capacity_growth1 = optimal_memory_growth(capacity_growth0);
         static constexpr auto capacity_growth2 = optimal_memory_growth(capacity_growth1);
-        static constexpr auto dynamic_big_size = capacity_growth2 + 1_uz;
+        static constexpr auto dynamic_big_size = capacity_growth2 + 1uz;
 
         static void dynamic_big_init(test_type& test) noexcept
         {
-            test.fill(dynamic_big_size + 1u);
+            test.fill(dynamic_big_size + 1uz);
         };
 
         static void dynamic_medium_init(test_type& test) noexcept
         {
-            test.fill(capacity_growth1 + 1u);
+            test.fill(capacity_growth1 + 1uz);
         };
 
         static test_type dynamic_medium() noexcept
@@ -865,7 +865,7 @@ namespace
         {
             const auto factory = static_full();
 
-            for (size_t i = 0u; i < n_static; ++i)
+            for (size_t i = 0uz; i < n_static; ++i)
             {
                 factory.clone().test_switch_emplace(i);
             }
@@ -877,9 +877,9 @@ namespace
             {
                 const auto size = factory.small_v_.size();
 
-                for (size_t i = 0u; i < size; ++i)
+                for (size_t i = 0uz; i < size; ++i)
                 {
-                    for (size_t count = 0u; count < (size - i); ++count)
+                    for (size_t count = 0uz; count < (size - i); ++count)
                     {
                         factory.clone().test_shrink_erase(i, count);
                     }
@@ -908,9 +908,9 @@ namespace
 
             std::mt19937_64 random_engine{ std::random_device{}() };
 
-            for (size_t max_index = 0u; max_index < dynamic_big_size; ++max_index)
+            for (size_t max_index = 0uz; max_index < dynamic_big_size; ++max_index)
             {
-                const auto position = std::uniform_int_distribution<size_t>{ 0u, max_index }(random_engine);
+                const auto position = std::uniform_int_distribution<size_t>{ 0uz, max_index }(random_engine);
                 test.test_emplace(position);
             }
         }
@@ -925,12 +925,12 @@ namespace
             std::random_device entropy{};
             std::mt19937_64 count_random_engine{ entropy() };
             std::mt19937_64 position_random_engine{ entropy() };
-            distribution_t count_distribution{ 1u, 3u };
+            distribution_t count_distribution{ 1uz, 3uz };
 
             while (const auto size = test.small_v_.size())
             {
                 const auto count = std::min(count_distribution(count_random_engine), size);
-                const auto position = distribution_t{ 0u, size - count }(position_random_engine);
+                const auto position = distribution_t{ 0uz, size - count }(position_random_engine);
                 test.test_erase(position, count);
             }
         }
@@ -978,10 +978,10 @@ namespace
 
 void test_small_vector() noexcept
 {
-    static_assert(1_uz < optimal_memory_growth(1_uz));
-    static_assert(optimal_memory_growth(1_uz) < optimal_memory_limit(1_uz));
-    static_assert(optimal_memory_growth(1_uz) < optimal_memory_growth(2_uz));
-    static_assert(optimal_memory_growth(2_uz) < optimal_memory_limit(2_uz));
+    static_assert(1uz < optimal_memory_growth(1uz));
+    static_assert(optimal_memory_growth(1uz) < optimal_memory_limit(1uz));
+    static_assert(optimal_memory_growth(1uz) < optimal_memory_growth(2uz));
+    static_assert(optimal_memory_growth(2uz) < optimal_memory_limit(2uz));
 
     tests<ptrdiff_t, ptrdiff_t>::test_all();
     tests<test_int<0>, test_int<1>>::test_all();

@@ -13,7 +13,7 @@ void test_utf() noexcept
     decode_utf<sizeof(char32_t)>(u8s, [&u32s] (char32_t ch) noexcept
     {
         D_ASSERT(u32s.front() == ch);
-        u32s.remove_prefix(1u);
+        u32s.remove_prefix(1uz);
     });
 
     D_ASSERT(!u32s.size());

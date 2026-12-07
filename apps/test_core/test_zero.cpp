@@ -165,7 +165,7 @@ void test_zero() noexcept
         eq.eq.res = true;
         D_ASSERT(is_eqz(eq));
         D_ASSERT(!is_neqz(eq));
-        D_ASSERT(4u == eq.eq.count);
+        D_ASSERT(4uz == eq.eq.count);
     }
 
     {
@@ -176,7 +176,7 @@ void test_zero() noexcept
         neq.neq.res = true;
         D_ASSERT(!is_eqz(neq));
         D_ASSERT(is_neqz(neq));
-        D_ASSERT(4u == neq.neq.count);
+        D_ASSERT(4uz == neq.neq.count);
     }
 
     {
@@ -187,33 +187,33 @@ void test_zero() noexcept
         b_op.b_op.res = true;
         D_ASSERT(!is_eqz(b_op));
         D_ASSERT(is_neqz(b_op));
-        D_ASSERT(4u == b_op.b_op.count);
+        D_ASSERT(4uz == b_op.b_op.count);
     }
 
     {
         test_zero_eq_neq v;
         D_ASSERT(!is_eqz(v));
-        D_ASSERT((1u == v.eq.count) && (0u == v.neq.count));
+        D_ASSERT((1uz == v.eq.count) && (0uz == v.neq.count));
         D_ASSERT(!is_neqz(v));
-        D_ASSERT((1u == v.eq.count) && (1u == v.neq.count));
+        D_ASSERT((1uz == v.eq.count) && (1uz == v.neq.count));
 
         v.eq.res = true;
         D_ASSERT(is_eqz(v));
-        D_ASSERT((2u == v.eq.count) && (1u == v.neq.count));
+        D_ASSERT((2uz == v.eq.count) && (1uz == v.neq.count));
         D_ASSERT(!is_neqz(v));
-        D_ASSERT((2u == v.eq.count) && (2u == v.neq.count));
+        D_ASSERT((2uz == v.eq.count) && (2uz == v.neq.count));
 
         v.neq.res = true;
         D_ASSERT(is_eqz(v));
-        D_ASSERT((3u == v.eq.count) && (2u == v.neq.count));
+        D_ASSERT((3uz == v.eq.count) && (2uz == v.neq.count));
         D_ASSERT(is_neqz(v));
-        D_ASSERT((3u == v.eq.count) && (3u == v.neq.count));
+        D_ASSERT((3uz == v.eq.count) && (3uz == v.neq.count));
 
         v.eq.res = false;
         D_ASSERT(!is_eqz(v));
-        D_ASSERT((4u == v.eq.count) && (3u == v.neq.count));
+        D_ASSERT((4uz == v.eq.count) && (3uz == v.neq.count));
         D_ASSERT(is_neqz(v));
-        D_ASSERT((4u == v.eq.count) && (4u == v.neq.count));
+        D_ASSERT((4uz == v.eq.count) && (4uz == v.neq.count));
     }
 
     {
@@ -232,8 +232,8 @@ void test_zero() noexcept
         v.eq.res = false;
         D_ASSERT(!is_eqz(v));
         D_ASSERT(is_neqz(v));
-        D_ASSERT(0u == v.eq.count);
-        D_ASSERT(8u == v.b_op.count);
+        D_ASSERT(0uz == v.eq.count);
+        D_ASSERT(8uz == v.b_op.count);
     }
 
     {
@@ -252,8 +252,8 @@ void test_zero() noexcept
         v.neq.res = false;
         D_ASSERT(!is_eqz(v));
         D_ASSERT(is_neqz(v));
-        D_ASSERT(0u == v.neq.count);
-        D_ASSERT(8u == v.b_op.count);
+        D_ASSERT(0uz == v.neq.count);
+        D_ASSERT(8uz == v.b_op.count);
     }
 
     {
@@ -317,7 +317,7 @@ void test_zero() noexcept
     {
         static_assert(u_abs(0) == 0);
         static_assert(u_abs(0u) == 0u);
-        static_assert(u_abs(0_uz) == 0_uz);
+        static_assert(u_abs(0uz) == 0uz);
         static_assert(u_abs(0.0f) == 0.0f);
 
         D_ASSERT(bit_cast<uint32_t>(0.0f) != bit_cast<uint32_t>(-0.0f));

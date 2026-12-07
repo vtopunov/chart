@@ -31,7 +31,7 @@ using private_detail_types_algorithm::private_detail_ttypes_function::ttypes_fun
 
 
 template<class T>
-struct ttypes_size : index_constant<0u> {};
+struct ttypes_size : index_constant<0uz> {};
 
 template<template <class...> class Tuple, class... Types>
 struct ttypes_size<Tuple<Types...>> : index_constant<sizeof...(Types)> {};
@@ -41,7 +41,7 @@ inline constexpr size_t ttypes_size_v = ttypes_size<T>::value;
 
 
 template<class T>
-struct ttypes_sequence_size : index_constant<0u> {};
+struct ttypes_sequence_size : index_constant<0uz> {};
 
 template<class SeqT, template <class, SeqT...> class Tuple, SeqT... Values>
 struct ttypes_sequence_size<Tuple<SeqT, Values...>> : index_constant<sizeof...(Values)> {};
@@ -54,7 +54,7 @@ template<template <class> class Pred, class Tuple>
 struct ttypes_count_if;
 
 template<template <class> class Pred, template <class...> class Tuple>
-struct ttypes_count_if<Pred, Tuple<> > : index_constant<0_uz>
+struct ttypes_count_if<Pred, Tuple<> > : index_constant<0uz>
 {};
 
 template<template <class> class Pred, template <class...> class Tuple, class T, class... Types>
@@ -541,7 +541,7 @@ using private_detail_types_algorithm::private_detail_ttypes_insert_back::ttypes_
 using private_detail_types_algorithm::private_detail_ttypes_push_back_ttypes::ttypes_push_back_ttypes_t;
 
 template <class Tuple>
-using ttypes_pop_back_t = ttypes_reorder_t<Tuple, std::make_index_sequence<ttypes_size_v<Tuple> -1_uz> >;
+using ttypes_pop_back_t = ttypes_reorder_t<Tuple, std::make_index_sequence<ttypes_size_v<Tuple> -1uz> >;
 
 template<class Tuple, bool test, class... Types>
 using ttypes_insert_back_if_t = conditional_op_or_t<test, Tuple, ttypes_insert_back_t, Tuple, Types...>;

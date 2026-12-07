@@ -36,7 +36,7 @@ namespace
 
         {
             const auto s_round = std::to_string(round_cast<uint64_t>(4.3123e9f));
-            D_ASSERT(10u == s_round.size());
+            D_ASSERT(10uz == s_round.size());
             D_ASSERT(s_round.starts_with("431230"));
         }
 

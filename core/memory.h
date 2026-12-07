@@ -36,7 +36,7 @@ template<class T>
     }
     else
     {
-        D_ASSERT(((nullptr != newmem) && (nullptr != oldmem)) || (0u == size));
+        D_ASSERT(((nullptr != newmem) && (nullptr != oldmem)) || (0uz == size));
 
         return (newmem >= u_nextmem(oldmem, size))
             || (oldmem >= u_nextmem(newmem, size));

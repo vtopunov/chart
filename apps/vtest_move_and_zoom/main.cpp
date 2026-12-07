@@ -30,7 +30,7 @@ namespace
         [[nodiscard]]
         bool reinitialize() noexcept
         {
-            texture_ = make_test_lumpixmap_texture(egl_.viewport() / 4u);
+            texture_ = make_test_lumpixmap_texture(egl_.viewport() / 4_npx);
             if (!texture_)
             {
                 return false;

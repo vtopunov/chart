@@ -15,7 +15,7 @@ namespace widget
             {
                 return ttypes_v<Types...>;
             }
-            else if constexpr (0_uz < (sizeof...(items)))
+            else if constexpr (0uz < (sizeof...(items)))
             {
                 return std::forward<Fn>(fn)(std::forward<Items>(items)...);
             }

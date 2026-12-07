@@ -31,16 +31,16 @@ void test_color() noexcept
     static_assert(!is_rgba_color_v< argb_t >);
     static_assert(!is_rgba_color_v< float >);
     static_assert(!is_rgba_color_v< span<luminance_t> >);
-    static_assert(!is_rgba_color_v< span<luminance_t, 4u> >);
+    static_assert(!is_rgba_color_v< span<luminance_t, 4uz> >);
     static_assert(!is_rgba_color_v< span<const luminance_t> >);
-    static_assert(!is_rgba_color_v< span<const luminance_t, 4u> >);
+    static_assert(!is_rgba_color_v< span<const luminance_t, 4uz> >);
     static_assert(std::is_same_v<decl_value_type_t<rgba_color>, luminance_t>);
-    static_assert(std::is_same_v<decl_view_type_t<rgba_color>, span<const luminance_t, 4u> >);
-    static_assert(rgba_color_extent == 4u);
-    static_assert(extent_v<rgba_color_view> == 4u);
-    static_assert(extent_v<rgba_color> == 4u);
-    static_assert(rgba_color::extent == 4u);
-    static_assert(sizeof(rgba_color) == 4u);
+    static_assert(std::is_same_v<decl_view_type_t<rgba_color>, span<const luminance_t, 4uz> >);
+    static_assert(rgba_color_extent == 4uz);
+    static_assert(extent_v<rgba_color_view> == 4uz);
+    static_assert(extent_v<rgba_color> == 4uz);
+    static_assert(rgba_color::extent == 4uz);
+    static_assert(sizeof(rgba_color) == 4uz);
     static_assert(colors::gray.r == (colors::white.r / 2));
 
     {

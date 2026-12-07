@@ -133,7 +133,7 @@ namespace ui
         }
     };
 
-    using window_set = small_vector<window_dependency, 6_uz>;
+    using window_set = small_vector<window_dependency, 6uz>;
 
     struct siblings_window
     {

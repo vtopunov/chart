@@ -32,7 +32,7 @@ namespace ui
         }
 
         template<size_t N>
-        void destroy_processor_force(small_vector<event_processor_note, N>& items, event_processor_resource processor) noexcept
+        bool destroy_processor_force(small_vector<event_processor_note, N>& items, event_processor_resource processor) noexcept
         {
             const auto last = items.cend();
 
@@ -41,9 +41,11 @@ namespace ui
                 if (it->processor == processor)
                 {
                     items.erase(it);
-                    break;
+                    return true;
                 }
             }
+
+            return false;
         }
     }
 
@@ -53,11 +55,11 @@ namespace ui
         return map;
     }
 
-    void event_processors_storage::destroy_processor(event_processor_resource processor) noexcept
+    bool event_processors_storage::destroy_processor(event_processor_resource processor) noexcept
     {
         if (is_null(processor))
         {
-            return;
+            return false;
         }
 
         if (lock_)
@@ -68,20 +70,19 @@ namespace ui
                 {
                     update_first_garbage(std::addressof(item));
                     item.mark_as_garbage();
-                    return;
+                    return true;
                 }
             }
 
-            destroy_processor_force(back_items_, processor);
-            return;
+            return destroy_processor_force(back_items_, processor);
         }
 
-        destroy_processor_force(items_, processor);
+        return destroy_processor_force(items_, processor);
     }
 
     size_t event_processors_storage::close_window(window_handle_t window) noexcept
     {
-        size_t count{ 0u };
+        size_t count{ 0uz };
 
         if (lock_)
         {

@@ -32,7 +32,7 @@ namespace private_detail_debug
         constexpr auto n_tags = std::size(priority_tags);
 
         static_assert(!log_priority::LOG_UNKNOWN);
-        static_assert(log_priority::LOG_SILENT == (n_tags - 1u));
+        static_assert(log_priority::LOG_SILENT == (n_tags - 1uz));
         const auto tag
             = (p >= log_priority::LOG_UNKNOWN && p <= log_priority::LOG_SILENT)
             ? priority_tags[p] : '\0';
@@ -46,7 +46,7 @@ namespace private_detail_debug
     {
         static constexpr CharT tagend[]{ ':', ' ' };
         static constexpr CharT endl[]{ '\n', '\0' };
-        static constexpr auto n_prefix = std::size(tagend) + 1u;
+        static constexpr auto n_prefix = std::size(tagend) + 1uz;
         static constexpr auto n_suffix = std::size(endl);
         static constexpr auto n_overhead = n_prefix + n_suffix;
 
@@ -86,8 +86,8 @@ namespace private_detail_debug
     template<class CharT>
     struct debug_overhead
     {
-        static constexpr size_t n_prefix{ 0u };
-        static constexpr size_t n_suffix{ 1u };
+        static constexpr size_t n_prefix{ 0uz };
+        static constexpr size_t n_suffix{ 1uz };
         static constexpr auto n_overhead = n_prefix + n_suffix;
 
         template<size_t NBuf>
@@ -115,11 +115,11 @@ namespace private_detail_debug
 
         constexpr debug_overhead<format_char_t> overhead{};
 
-        if constexpr (overhead.n_prefix || (overhead.n_suffix > 1u) || sizeof...(Args))
+        if constexpr (overhead.n_prefix || (overhead.n_suffix > 1uz) || sizeof...(Args))
         {
             using format_string_view = std::basic_string_view<format_char_t>;
 
-            constexpr size_t n_buf{ 512u };
+            constexpr size_t n_buf{ 512uz };
             format_char_t buffer[n_buf];
 
             overhead.test_buffer(buffer);

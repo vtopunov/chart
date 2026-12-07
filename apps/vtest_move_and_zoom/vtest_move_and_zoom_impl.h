@@ -36,8 +36,8 @@ namespace vtest_move_and_zoom
     {
         return
         {
-            .position{ md_narrow<pxoffs>(viewport / 4u) },
-            .sizes{ viewport / 2u }
+            .position{ md_narrow<pxoffs>(viewport / 4_npx) },
+            .sizes{ viewport / 2_npx }
         };
     }
 
@@ -87,7 +87,7 @@ namespace vtest_move_and_zoom
             static_assert(std::is_unsigned_v<default_gen_t>);
             static constexpr auto alignment_gen = sizeof(default_gen_t);
             static_assert(alignment_gen <= pixmap_t::buffer_type::alignment);
-            static constexpr bool alignment_gen_is_64bit = (8u == alignment_gen);
+            static constexpr bool alignment_gen_is_64bit = (8uz == alignment_gen);
             using random_engine = std::conditional_t<alignment_gen_is_64bit, std::mt19937_64, std::default_random_engine>;
             using gen_t = std::conditional_t<alignment_gen_is_64bit, uint64_t, default_gen_t>;
 

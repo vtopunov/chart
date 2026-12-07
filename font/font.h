@@ -15,7 +15,7 @@ namespace font
     using face_resource = _private_face*;
 
     using charmax_t = char32_t;
-    using fixed_t = rational<int64_t, 64u>;
+    using fixed_t = rational<int64_t, 64ull>;
     static_assert(sizeof(fixed_t::int_type) > sizeof(npx_t));
     using point2fix = point2d<fixed_t>;
 

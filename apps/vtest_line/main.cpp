@@ -40,7 +40,7 @@ namespace
             return uz_round(((steps - i) * v0 + i * v1) / steps);
         };
 
-        for (uint64_t i = 0u; i <= steps; ++i)
+        for (uint64_t i = 0ull; i <= steps; ++i)
         {
             const auto x = uz_lerp(i, x0, x1);
             const auto y = uz_lerp(i, y0, y1);
@@ -70,7 +70,7 @@ namespace
         }
 
         {
-            constexpr auto end_figure = std::cend(figure) - 2_z;
+            constexpr auto end_figure = std::cend(figure) - 2z;
             for (auto it = std::cbegin(figure); it < end_figure; ++it )
             {
                 draw_antialiasing_line(image, *it);

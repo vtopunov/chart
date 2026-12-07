@@ -24,7 +24,7 @@ namespace font_cache
                 return
                 {
                     .face{ nullptr },
-                    .cache_index{ 0u }
+                    .cache_index{ 0uz }
                 };
             }
         };

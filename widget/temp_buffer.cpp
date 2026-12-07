@@ -36,10 +36,10 @@ namespace widget
     void temp_byte_buffer::operator () (const ui::size_event& e) noexcept
     {
         const auto size_bytes = luminance_pixspace{ e.sizes() }.size_bytes();
-        const auto buffer_size_limit = buffer_.size() / 2u;
+        const auto buffer_size_limit = buffer_.size() / 2uz;
         if(size_bytes < buffer_size_limit)  [[unlikely]]
         {
-            constexpr size_t min_limit{ 1024 };
+            constexpr size_t min_limit{ 1024uz };
             if (buffer_size_limit > min_limit)
             {
                 buffer_.reset();

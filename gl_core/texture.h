@@ -7,7 +7,7 @@
 
 namespace gl
 {
-    constexpr size_t default_alignment{ 4_uz };
+    constexpr size_t default_alignment{ 4uz };
     static_assert(px::default_alignment == gl::default_alignment);
 
     enum class texture_target : GLenum
@@ -163,14 +163,14 @@ namespace gl
     };
 
     template<>
-    struct texpix_traits<1_uz>
+    struct texpix_traits<1uz>
     {
         static constexpr bool enabled{ true };
         static constexpr texture_format format{ LUMINANCE8 };
     };
 
     template<>
-    struct texpix_traits<4_uz>
+    struct texpix_traits<4uz>
     {
         static constexpr bool enabled{ true };
         static constexpr texture_format format{ R8G8B8A8 };
@@ -188,14 +188,14 @@ namespace gl
         using pixel = decl_std_data_value_t<Image>;
         static_assert(gl::default_alignment >= alignof(pixel));
         const auto n_line = ::height(img);
-        if (0u == n_line) [[unlikely]]
+        if (!n_line) [[unlikely]]
         {
             return true;
         }
         
         const auto n_pixel = std::size(img);
-        return 0u == (n_pixel % n_line) &&
-            (n_pixel / n_line) == px::aligned_width<sizeof(pixel), gl::default_alignment>(::width(img));
+        return !(n_pixel % n_line) &&
+            ( (n_pixel / n_line) == px::aligned_width<sizeof(pixel), gl::default_alignment>(::width(img)) );
     }
 
     template<class Image>

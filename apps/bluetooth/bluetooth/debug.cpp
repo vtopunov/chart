@@ -103,7 +103,7 @@ namespace bluetooth
                 make_hexword(bytes[0], '\0')
             };
 
-            return { std::addressof(string->hex.hi), sizeof(string) - 1u };
+            return { std::addressof(string->hex.hi), sizeof(string) - 1uz };
         }
 
         std::string name_class_of_device(ULONG value) noexcept
@@ -147,7 +147,7 @@ namespace bluetooth
                 };
 
                 constexpr int mask{ 0x07 };
-                static_assert((mask + 1u) == std::size(msg));
+                static_assert((mask + 1uz) == std::size(msg));
 
                 return std::string{ msg[(value >> 3) & mask] };
             };
@@ -196,19 +196,31 @@ namespace bluetooth
                     "Card Reader",
                     "Digital Pen",
                     "Handheld Scanner",
-                    "Handheld Gestural Input Device"
+                    "Handheld Gestural Input Device",
+                    uncategorized,
+                    uncategorized,
+                    uncategorized,
+                    uncategorized,
+                    uncategorized,
+                    uncategorized
                 };
 
                 constexpr int upper_mask{ 0x03 };
                 constexpr int lower_mask{ 0x0f };
-                static_assert((upper_mask + 1u) == std::size(upper_classes));
+                static_assert((upper_mask + 1uz) == std::size(upper_classes));
+                static_assert((lower_mask + 1uz) == std::size(lower_classes));
 
                 const auto upper_index = (value >> 4) & upper_mask;
                 const auto lower_index = value & lower_mask;
 
-                std::string result{ upper_classes[upper_index] };
-                result += '/';
-                result += (lower_index < std::size(lower_classes)) ? lower_classes[lower_index] : uncategorized;
+                const std::string_view upper_class{ upper_classes[upper_index] };
+                const std::string_view lower_class{ lower_classes[lower_index] };
+
+                std::string result;
+                result.reserve(upper_class.size() + lower_class.size() + 1uz);
+                result += upper_class;
+                result.push_back('/');
+                result += lower_class;
                 return result;
             };
 

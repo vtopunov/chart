@@ -15,7 +15,7 @@ namespace debug_memory
         {
             size_t id;
             size_t size;
-            std::byte mem[2u * nbyte_arch];
+            std::byte mem[2uz * nbyte_arch];
         };
 
         struct debug_memory_span_type
@@ -62,7 +62,7 @@ namespace debug_memory
 
         void chech_all_free() noexcept
         {
-            D_ASSERT(0u == check(v_mem));
+            D_ASSERT(0uz == check(v_mem));
         }
 
         [[nodiscard]] void* debug_nosmall_malloc_aligned(size_t size, size_t aligned) noexcept
@@ -77,7 +77,7 @@ namespace debug_memory
             }
             p_debug_mem->size = debug_size;
             v_mem.emplace_back(debug_memory_span_type{ p_debug_mem, p_debug_mem->id, debug_size });
-            D_ASSERT(0u < check(v_mem));
+            D_ASSERT(0uz < check(v_mem));
             return std::data(p_debug_mem->mem);
         }
 
@@ -332,11 +332,11 @@ namespace
         }
 
         {
-            std::array<double, 1234u> big{};
+            std::array<double, 1234uz> big{};
             std::mt19937_64 random_engine_64{ std::random_device{}() };
             const Function<size_t()> test_big = [&big, &random_engine_64] () noexcept
             {
-                const auto index = std::uniform_int_distribution<size_t>{ 0u, std::size(big) - 1u }(random_engine_64);
+                const auto index = std::uniform_int_distribution<size_t>{ 0uz, std::size(big) - 1uz }(random_engine_64);
                 const auto value = std::uniform_real_distribution<>{}(random_engine_64);
                 big[index] = value;
                 return index;
@@ -527,7 +527,7 @@ namespace
                 {
                     D_ASSERT(set_);
                     D_ASSERT(p_actions_);
-                    D_ASSERT(0u == (p_actions_->size()));
+                    D_ASSERT(0uz == (p_actions_->size()));
                 }
 
                 constexpr pop_trace ctor0() noexcept
@@ -608,7 +608,7 @@ namespace
             { 
                 .left{nullptr}, 
                 .right{nullptr},
-                .last_n_alloc{0u},
+                .last_n_alloc{0uz},
                 .is_big_obj{false}
             };
         };
@@ -909,7 +909,7 @@ void test_function() noexcept
     test_function_view_for<basic_unique_function_for_t>();
     test_unique_function<std::byte, void>();
     test_unique_function<void*, void>();
-    test_unique_function<std::array<void*, 123u>, void>();
+    test_unique_function<std::array<void*, 123uz>, void>();
     test_invoke_if_exist();
 }
 

@@ -97,19 +97,19 @@ void test_event_matching() noexcept
     main_widget main_wgt{};
 
     {
-        D_ASSERT(0u == main_wgt.w0.n_calls);
-        D_ASSERT(0u == main_wgt.w1.n_calls);
-        D_ASSERT(0u == main_wgt.w2.n_calls);
-        D_ASSERT(0u == viewport_n_calls);
+        D_ASSERT(0uz == main_wgt.w0.n_calls);
+        D_ASSERT(0uz == main_wgt.w1.n_calls);
+        D_ASSERT(0uz == main_wgt.w2.n_calls);
+        D_ASSERT(0uz == viewport_n_calls);
         D_UNUSED(widget::apply_event(cc, e));
-        D_ASSERT(0u == main_wgt.w0.n_calls);
-        D_ASSERT(0u == main_wgt.w1.n_calls);
-        D_ASSERT(0u == main_wgt.w2.n_calls);
-        D_ASSERT(1u == viewport_n_calls);
+        D_ASSERT(0uz == main_wgt.w0.n_calls);
+        D_ASSERT(0uz == main_wgt.w1.n_calls);
+        D_ASSERT(0uz == main_wgt.w2.n_calls);
+        D_ASSERT(1uz == viewport_n_calls);
         D_UNUSED(widget::apply_event(main_wgt, e));
-        D_ASSERT(1u == main_wgt.w0.n_calls);
-        D_ASSERT(1u == main_wgt.w1.n_calls);
-        D_ASSERT(1u == main_wgt.w2.n_calls);
-        D_ASSERT(1u == viewport_n_calls);
+        D_ASSERT(1uz == main_wgt.w0.n_calls);
+        D_ASSERT(1uz == main_wgt.w1.n_calls);
+        D_ASSERT(1uz == main_wgt.w2.n_calls);
+        D_ASSERT(1uz == viewport_n_calls);
     }
 }

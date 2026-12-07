@@ -55,7 +55,7 @@ namespace chart
         };
 
         static constexpr pxpoint frame_widths{ 3_npx, 3_npx };
-        static constexpr size_t max_text_size{ 256u };
+        static constexpr size_t max_text_size{ 256uz };
 
         font_cache::cached_face font{ font_cache::default_font() };
         point2d<gl::texture2d_owner> tex_axis{};

@@ -371,14 +371,14 @@ namespace
 
     void test_is_same_size() noexcept
     {
-        static_assert(is_same_size<2u, 2u>::value);
-        static_assert(!is_same_size<2u, 3u>::value);
-        static_assert(!is_same_size<3u, 2u>::value);
-        static_assert(is_same_size<3u, 3u>::value);
-        static_assert(!std::negation<is_same_size<2u, 2u>>::value);
-        static_assert(std::negation<is_same_size<2u, 3u>>::value);
-        static_assert(std::negation<is_same_size<3u, 2u>>::value);
-        static_assert(!std::negation<is_same_size<3u, 3u>>::value);
+        static_assert(is_same_size<2uz, 2uz>::value);
+        static_assert(!is_same_size<2uz, 3uz>::value);
+        static_assert(!is_same_size<3uz, 2uz>::value);
+        static_assert(is_same_size<3uz, 3uz>::value);
+        static_assert(!std::negation<is_same_size<2uz, 2uz>>::value);
+        static_assert(std::negation<is_same_size<2uz, 3uz>>::value);
+        static_assert(std::negation<is_same_size<3uz, 2uz>>::value);
+        static_assert(!std::negation<is_same_size<3uz, 3uz>>::value);
         D_ASSERT(!errno);
     }
 
@@ -468,7 +468,7 @@ namespace
         static_assert(is_brace_constructible_v<test_brace_t, int, double, const char*>);
         static_assert(!is_brace_constructible_v<test_brace_t, const char*>);
 
-        using iarr2_t = std::array<int, 2u>;
+        using iarr2_t = std::array<int, 2uz>;
         static_assert(is_brace_constructible_v<iarr2_t, int>);
         static_assert(is_brace_constructible_v<iarr2_t, int, int>);
         static_assert(!is_brace_constructible_v<iarr2_t, int, int, int>);

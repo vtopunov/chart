@@ -26,7 +26,7 @@ namespace private_detail_static_vector
         [[nodiscard]]
         constexpr size_type size() const noexcept
         {
-            return 0u;
+            return 0uz;
         }
 
         constexpr explicit operator bool() const noexcept

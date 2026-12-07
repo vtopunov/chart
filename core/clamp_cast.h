@@ -40,7 +40,7 @@ template<class word, class dword>
 {
     if constexpr (sizeof(dword) > sizeof(word))
     {
-        constexpr auto nbits = 8u * sizeof(word);
+        constexpr auto nbits = 8uz * sizeof(word);
         return lo_cast<word>(dw >> nbits);
     }
     else

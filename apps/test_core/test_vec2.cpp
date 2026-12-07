@@ -12,13 +12,13 @@ D_WARNING_DISABLE_MSVC(W_signed_unsigned_mismatch)
 namespace
 {
     template<class T>
-    void test_view0(span<const T, 2_uz> view, const vec2<T>& vec) noexcept
+    void test_view0(span<const T, 2uz> view, const vec2<T>& vec) noexcept
     {
-        static_assert(2u == extent_v<decltype(vec)>);
+        static_assert(2uz == extent_v<decltype(vec)>);
         static_assert(std::is_same_v<const decltype(view), view_t<decltype(vec)>>);
         static_assert(std::is_same_v<typename vec2<T>::value_type, T>);
         static_assert(std::is_same_v<decltype(vec2<T>::_0), T>);
-        static_assert(vec2<T>{}.size() == 2_uz);
+        static_assert(vec2<T>{}.size() == 2uz);
 
         D_ASSERT(view.data() == std::addressof(vec._0));
     }
@@ -39,8 +39,8 @@ namespace
 void test_vec2() noexcept
 {
     {
-        static_assert(std::is_same_v<view_t<vec2<int>>, const span<const int, 2_uz>>);
-        static_assert(2u == extent_v<vec2<int>>);
+        static_assert(std::is_same_v<view_t<vec2<int>>, const span<const int, 2uz>>);
+        static_assert(2uz == extent_v<vec2<int>>);
     }
 
     {
@@ -110,8 +110,8 @@ void test_vec2() noexcept
         constexpr auto vec_size = md_narrow<vec2<size_t>>(vec2{ 3, 4 });
         static_assert(std::is_same_v<std::remove_const_t<decltype(vec_size)>, vec2<size_t>>);
         static_assert(std::is_same_v<std::remove_const_t<decltype(vec_size._0)>, size_t>);
-        static_assert(vec_size._0 == 3_uz);
-        static_assert(vec_size._1 == 4_uz);
+        static_assert(vec_size._0 == 3uz);
+        static_assert(vec_size._1 == 4uz);
         test_view(vec_size);
 
         constexpr auto vec_ptrdiff = md_narrow<vec2<ptrdiff_t>>(vec_size);
@@ -123,7 +123,7 @@ void test_vec2() noexcept
         test_view(vec_ptrdiff);
 
         const auto stdvec = md_narrow<std::vector<int>>(vec_ptrdiff);
-        D_ASSERT(stdvec.size() == 2u);
+        D_ASSERT(stdvec.size() == 2uz);
         D_ASSERT(stdvec[0] == 3);
         D_ASSERT(stdvec[1] == 4);
     }

@@ -29,7 +29,7 @@ namespace file
                         nullptr,
 #endif
                         nullptr,
-                        0u
+                        0uz
                     };
                 }
             };

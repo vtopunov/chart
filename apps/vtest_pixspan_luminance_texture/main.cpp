@@ -35,7 +35,7 @@ namespace
         static constexpr auto w_image_space = image_space.width() + 1_npx;
         static constexpr auto h_image_space = image_space.height() + 1_npx;
 
-        static constexpr luminance_pixspace gallery_space{ 4u * w_image_space, 3u * h_image_space };
+        static constexpr luminance_pixspace gallery_space{ 4_npx * w_image_space, 3_npx * h_image_space };
 
         static constexpr auto gallery_data_gen = [] () noexcept
         {

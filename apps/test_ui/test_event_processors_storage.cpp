@@ -9,7 +9,7 @@ namespace
     {
         using counter_t = uint16_t;
         static constexpr auto max_copies = std::numeric_limits<counter_t>::max();
-        static constexpr size_t max_values{ 16384_uz };
+        static constexpr size_t max_values{ 16384uz };
 
         ptrdiff_t max_id{ 0 };
         counter_t all_copies[max_values]{};
@@ -17,6 +17,7 @@ namespace
         [[nodiscard]]
         constexpr bool is_valid(ptrdiff_t id) const noexcept
         {
+            D_ASSERT(max_id < max_values);
             return id >= 0 && id <= max_id;
         }
 
@@ -57,13 +58,15 @@ namespace
         [[nodiscard]]
         constexpr bool equal(const collector& right) const  noexcept
         {
+            D_ASSERT(max_id < max_values);
             return right.max_id == max_id &&
-                !memcmp(all_copies, right.all_copies, (max_id + 1u) * sizeof(counter_t));
+                !memcmp(all_copies, right.all_copies, (to_unsigned(max_id) + 1uz) * sizeof(counter_t));
         }
 
         ~collector() noexcept
         {
-            for (ptrdiff_t i = 0; i <= max_id; ++i)
+            D_ASSERT(max_id < max_values);
+            for (ptrdiff_t i = 0z; i <= max_id; ++i)
             {
                 D_ASSERT(!all_copies[i]);
             }
@@ -155,8 +158,8 @@ namespace
             ui::window_handle_t window;
         };
 
-        note items[static_size + 1u];
-        size_t count{ 0u };
+        note items[static_size + 1uz];
+        size_t count{ 0zu };
 
         note& create(ui::event_processors_storage& storage, ui::window_handle_t w) noexcept
         {
@@ -198,7 +201,7 @@ namespace
 
         void destroy_processor(ui::event_processors_storage& storage, ui::event_processor_resource processor) noexcept
         {
-            D_ASSERT(1u == remove_test_if([processor] (const note& n) { return processor == n.processor; }));
+            D_ASSERT(1uz == remove_test_if([processor] (const note& n) { return processor == n.processor; }));
             D_ASSERT(storage.destroy_processor(processor));
         }
 
@@ -262,7 +265,7 @@ void test_event_processors_storage() noexcept
     ui::event_processors_storage storage{};
     test_countainer test{};
 
-    for (size_t i = 0u; i < storage.static_size; ++i)
+    for (size_t i = 0uz; i < storage.static_size; ++i)
     {
         test.create(storage, w[i % std::size(w)]);
     }
@@ -279,7 +282,7 @@ void test_event_processors_storage() noexcept
                 ++count;
             }
 
-            D_ASSERT(count + 1u == test.count);
+            D_ASSERT(count + 1uz == test.count);
         }
 
         test.test(storage.lock());
@@ -297,7 +300,7 @@ void test_event_processors_storage() noexcept
             test.test(lock0);
         }
 
-        D_ASSERT(1u == test.collect());
+        D_ASSERT(1uz == test.collect());
         test.test(storage.lock());
     }
 

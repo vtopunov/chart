@@ -100,8 +100,8 @@ namespace ui
         const type_window_parameters* _c_p_impl() const noexcept;
 
     private:
-        static constexpr size_t storage_size{ 128u };
-        static constexpr size_t storage_align{ 8u };
+        static constexpr size_t storage_size{ 128uz };
+        static constexpr size_t storage_align{ 8uz };
         alignas(storage_align) std::byte storage_[storage_size]{};
 #endif
     };

@@ -82,7 +82,7 @@ namespace chart
                             ::invoke_if_exist(std::move(item), std::forward<Args>(args)...);
                         }
 
-                        return call_items_impl<Index + 1u>(
+                        return call_items_impl<Index + 1uz>(
                             std::move(result_tuple),
                             std::forward<TupleItems>(items),
                             std::forward<Args>(args)...
@@ -92,7 +92,7 @@ namespace chart
                     {
                         auto&& result = ::invoke_if_exist(std::move(item), std::forward<Args>(args)...);
 
-                        return call_items_impl<Index + 1u>(
+                        return call_items_impl<Index + 1uz>(
                             reftuple_push_back(std::make_index_sequence<sizeof...(Results)>{}, std::move(result_tuple), std::move(result)),
                             std::forward<TupleItems>(items),
                             std::forward<Args>(args)...
@@ -110,7 +110,7 @@ namespace chart
             {
                 std::tuple<> results{};
 
-                return call_items_impl<0u>(
+                return call_items_impl<0uz>(
                     std::move(results),
                     std::forward<Tuple>(items),
                     std::forward<Args>(args)...

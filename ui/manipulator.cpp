@@ -31,7 +31,7 @@ namespace ui
             [[nodiscard]]
             constexpr size_t size(const vpoint_cache& v) noexcept
             {
-                size_t result{ 0u };
+                size_t result{ 0uz };
 
                 if (cache_has_value(v._0._0))
                 {
@@ -50,9 +50,9 @@ namespace ui
             {
                 switch (size(v))
                 {
-                    case 0u: return (no_cached_vpoint == v);
-                    case 1u: return (cache_has_value(v._0) && (no_cached_point == v._1));
-                    case 2u: return cache_has_value(v);
+                    case 0uz: return (no_cached_vpoint == v);
+                    case 1uz: return (cache_has_value(v._0) && (no_cached_point == v._1));
+                    case 2uz: return cache_has_value(v);
 
                     default:
                         break;
@@ -182,13 +182,13 @@ namespace ui
             [[nodiscard]]
             constexpr gesture make_gesture_opt(const vpoint_cache& v0, const vpoint_cache& v1) noexcept
             {
-                return (2u == size(v0)) ? make_gesture(v0, v1) : no_gesture;
+                return (2uz == size(v0)) ? make_gesture(v0, v1) : no_gesture;
             }
 
             [[nodiscard]]
             constexpr gesture make_gesture_opt(const vpoint_cache& v, point2re p) noexcept
             {
-                return (1u == size(v)) ? make_gesture(v._0, p) : no_gesture;
+                return (1uz == size(v)) ? make_gesture(v._0, p) : no_gesture;
             }
 
             [[nodiscard]]
@@ -224,15 +224,15 @@ namespace ui
 
             switch (e.size())
             {
-                case 1_uz: return new_manipulation(cached_p, to_cached_point(e.pointer()));
-                case 2_uz:
+                case 1uz: return new_manipulation(cached_p, to_cached_point(e.pointer()));
+                case 2uz:
                     return new_manipulation
                     (
                         cached_p,
                         vpoint_cache
                         {
-                            to_cached_point(e.pointer(0u)),
-                            to_cached_point(e.pointer(1u))
+                            to_cached_point(e.pointer(0uz)),
+                            to_cached_point(e.pointer(1uz))
                         }
                     );
 

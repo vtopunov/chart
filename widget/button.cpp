@@ -68,7 +68,7 @@ namespace widget
             return
             {
                 .position{ r.position + frame_sizes },
-                .sizes{ r.sizes - 2u * frame_sizes }
+                .sizes{ r.sizes - 2_npx * frame_sizes }
             };
         }
 

@@ -45,7 +45,7 @@ namespace egli
             D_DISABLE_COPYMOVE_CA(event_binder_type);
 
             template<class EventTarget>
-            [[nodiscard]] std::array<ui::event_processor, 2u> bind(EventTarget& target) const noexcept
+            [[nodiscard]] std::array<ui::event_processor, 2uz> bind(EventTarget& target) const noexcept
             {
                 using private_detail_ui_owner::event_match_one;
 

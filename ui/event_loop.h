@@ -28,7 +28,8 @@ namespace ui
 #if defined(D_OS_WINDOWS)
     namespace private_detail_event_loop
     {
-        inline constexpr auto msg_storage_size = 48_uz;
+        inline constexpr auto msg_storage_size = 48uz;
+        inline constexpr auto msg_storage_align = 8uz;
         inline constexpr uint_t pm_remove{ 1u };
 
         void message_wait_for(milliseconds timeout) noexcept;
@@ -55,7 +56,7 @@ namespace ui
         template<class T>
         int run_event_loop_impl(T& idle_processor) noexcept
         {
-            std::byte msg_storage[msg_storage_size]{};
+            alignas(msg_storage_align) std::byte msg_storage[msg_storage_size]{};
             const auto pmsg = reinterpret_cast<os::message_t*>(std::data(msg_storage));
 
             do

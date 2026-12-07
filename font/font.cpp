@@ -153,8 +153,8 @@ namespace font
             }
 
         private:
-            static constexpr auto ref_count_initializer_with_cached_ref = 2_uz;
-            static constexpr auto ref_count_initializer_without_destroy = 0_uz;
+            static constexpr auto ref_count_initializer_with_cached_ref = 2uz;
+            static constexpr auto ref_count_initializer_without_destroy = 0uz;
 
             static void done() noexcept
             {

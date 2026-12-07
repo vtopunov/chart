@@ -30,6 +30,7 @@ namespace ui
         void process_message(const os::message_t* msg) noexcept
         {
             static_assert(msg_storage_size <= sizeof(MSG));
+            static_assert(msg_storage_align <= alignof(MSG));
             static_assert(pm_remove == PM_REMOVE);
 
             TranslateMessage(msg);

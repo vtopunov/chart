@@ -43,7 +43,7 @@ namespace chart
             D_ASSERT(last <= index_maxf);
         }
 
-        return 1u + static_cast<size_t>(last);
+        return 1uz + static_cast<size_t>(last);
     }
 
     template<class T>

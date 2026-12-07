@@ -69,7 +69,7 @@ namespace private_detail_small_vector
         template<class... Args>
         constexpr pointer emplace_push(Args&&... args) noexcept
         {
-            D_ASSERT(0u < free_capacity());
+            D_ASSERT(0uz < free_capacity());
             const auto result = end_of_array_;
             ::construct_at(result, std::forward<Args>(args)...);
             ++end_of_array_;
@@ -124,11 +124,11 @@ namespace private_detail_small_vector
 
 namespace small_vector_exceptions
 {
-    constexpr const char bad_alloc_msg[]{ "badalloc" };
-    constexpr size_t bad_alloc_msg_len{ sizeof(bad_alloc_msg) - 1u };
-    static_assert(bad_alloc_msg_len <= 8u);
+    inline constexpr const char bad_alloc_msg[]{ "badalloc" };
+    inline constexpr size_t bad_alloc_msg_len{ sizeof(bad_alloc_msg) - 1uz };
+    static_assert(bad_alloc_msg_len <= 8uz);
 
-    constexpr struct
+    inline constexpr struct
     {
         void operator () () const noexcept
         {
@@ -137,7 +137,7 @@ namespace small_vector_exceptions
         }
     } accept_bad_alloc;
 
-    constexpr struct
+    inline constexpr struct
     {
         template<class T>
         size_t operator () (T* data, size_t new_size) const noexcept
@@ -149,24 +149,24 @@ namespace small_vector_exceptions
         }
     } accept_and_write_bad_alloc;
 
-    constexpr size_t msg_max_len{ bad_alloc_msg_len };
+    inline constexpr size_t msg_max_len{ bad_alloc_msg_len };
 }
 
 [[nodiscard]] constexpr size_t optimal_memory_growth(size_t value) noexcept
 {
-    D_ASSERT(0u < value);
-    return size_mul_or_max<3_uz>(value);
+    D_ASSERT(0uz < value);
+    return size_mul_or_max<3uz>(value);
 }
 
 [[nodiscard]] constexpr size_t optimal_memory_limit(size_t value) noexcept
 {
-    constexpr auto mul = optimal_memory_growth(optimal_memory_growth(1_uz));
-    constexpr auto add = 1_uz;
+    constexpr auto mul = optimal_memory_growth(optimal_memory_growth(1uz));
+    constexpr auto add = 1uz;
 
     constexpr auto overflow = size_overflow_maxi / mul;
     static_assert(add <= (size_overflow_maxi - overflow * mul));
 
-    D_ASSERT(0u < value);
+    D_ASSERT(0uz < value);
     if (value <= overflow) [[likely]]
     {
         return value * mul + add;
@@ -221,7 +221,7 @@ public:
     static constexpr size_type static_size{ N };
     static constexpr auto min_capacity_limit = optimal_memory_limit(static_size);
 
-    static_assert(0u < static_size);
+    static_assert(0uz < static_size);
     static_assert(static_size < min_capacity_limit);
 
     template<class FnBadAllocException>
@@ -448,7 +448,7 @@ public:
 
         const auto mut_postion = const_cast<pointer>(position);
         const auto size = small_vector::size();
-        const auto new_size = size_add<1u>(size);
+        const auto new_size = size_add<1uz>(size);
         const auto old_capacity = small_vector::capacity();
         const auto first = data_;
         const auto last = first + size;
@@ -563,7 +563,7 @@ public:
     [[nodiscard]] constexpr pointer try_emplace_back(Args&&... args) noexcept
     {
         const auto size = small_vector::size();
-        const auto new_size = size_add<1u>(size);
+        const auto new_size = size_add<1uz>(size);
         const auto old_capacity = capacity();
 
         if (size < old_capacity) [[likely]]
@@ -595,7 +595,7 @@ public:
 
     constexpr void pop_back() noexcept
     {
-        D_ASSERT(0u < size_);
+        D_ASSERT(0uz < size_);
         ::destroy_at(--size_ + data_);
         _collect();
     }
@@ -609,7 +609,7 @@ public:
     constexpr void clear() noexcept
     {
         _clear();
-        _collect(0u);
+        _collect(0uz);
     }
 
     [[nodiscard]]
@@ -681,15 +681,15 @@ public:
     [[nodiscard]]
     constexpr const_reference cfront() const noexcept
     {
-        D_ASSERT(0u < size_);
+        D_ASSERT(0uz < size_);
         return *cdata();
     }
 
     [[nodiscard]]
     constexpr const_reference cback() const noexcept
     {
-        D_ASSERT(0u < size_);
-        return cdata()[size_ - 1u];
+        D_ASSERT(0uz < size_);
+        return cdata()[size_ - 1uz];
     }
 
     [[nodiscard]]

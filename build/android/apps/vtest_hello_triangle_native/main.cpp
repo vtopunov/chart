@@ -30,7 +30,7 @@ namespace
     class egl_attributes_builder
     {
     public:
-        static constexpr size_t size = 2u * max_num_of_attributes + 1u;
+        static constexpr size_t size = 2uz * max_num_of_attributes + 1uz;
 
         const EGLint* take() noexcept
         {
@@ -40,7 +40,7 @@ namespace
 
         egl_attributes_builder& add(EGLint attribute, EGLint value) noexcept
         {
-            assert(position + 2u < size);
+            assert(position + 2uz < size);
             data[position] = attribute;
             data[++position] = value;
             ++position;
@@ -49,7 +49,7 @@ namespace
 
     private:
         EGLint data[size];
-        size_t position{ 0u };
+        size_t position{ 0uz };
     };
 
     struct egl_extensions
@@ -197,7 +197,7 @@ namespace
 
         const auto surface = eglCreateWindowSurface(display, config, engine->app->window, nullptr);
 
-        egl_attributes_builder<5u> context_attributes;
+        egl_attributes_builder<5uz> context_attributes;
 
         if (extensions.has("EGL_KHR_create_context"sv))
         {
@@ -266,7 +266,7 @@ namespace
                 0.5f, -0.5f
             };
 
-            constexpr size_t dim{ 2u };
+            constexpr size_t dim{ 2uz };
             constexpr GLuint attrib_position_id{ 0u };
 
             glVertexAttribPointer(attrib_position_id, static_cast<GLuint>(dim), GL_FLOAT, GL_FALSE, 0, vertices);

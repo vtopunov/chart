@@ -98,7 +98,7 @@ namespace
                 return;
             }
 
-            if (1u == e.size())
+            if (1uz == e.size())
             {
                 const auto new_pos = e.pointer(0);
                 if (invalid_mouse_pos != new_pos)

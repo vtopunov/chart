@@ -195,7 +195,7 @@ namespace gl
     template<class Vertex>
     void set_vertex_pointer(attribute_location attribute, const Vertex* data) noexcept
     {
-        set_vertex_pointer(attribute_location_cspan{std::addressof(attribute), 1u}, data);
+        set_vertex_pointer(attribute_location_cspan{std::addressof(attribute), 1uz}, data);
     }
 
     using buffer_descriptor_t = GLuint;
@@ -262,7 +262,7 @@ namespace gl
 
         void draw(draw_mode mode) const noexcept
         {
-            draw(mode, 0_z);
+            draw(mode, 0z);
         }
     };
 
@@ -316,13 +316,13 @@ namespace gl
 
         vertex_buffer_user bind(attribute_location attribute) const noexcept
         {
-            bind(span<attribute_location>{std::addressof(attribute), 1u});
+            bind(span<attribute_location>{std::addressof(attribute), 1uz});
             return { size_ };
         }
 
     private:
         gl::buffer bo_{};
-        size_t size_{ 0u };
+        size_t size_{ 0uz };
     };
 
     template <class T, size_t Extent>

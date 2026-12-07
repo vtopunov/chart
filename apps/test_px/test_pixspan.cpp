@@ -6,9 +6,9 @@ void test_pixspan() noexcept
     constexpr pxsizes image_sizes{ 9_npx, 9_npx };
 
     static_assert(px::dynamic_alignment == numeric_max_v<decltype(px::dynamic_alignment)>);
-    static_assert(4_uz == px::default_alignment);
+    static_assert(4uz == px::default_alignment);
     constexpr auto line_size = size_align<px::default_alignment>(image_sizes.width());
-    static_assert(line_size == px::aligned_width<1u, px::default_alignment>(image_sizes.width()));
+    static_assert(line_size == px::aligned_width<1uz, px::default_alignment>(image_sizes.width()));
 
     static constexpr luminance_t image[image_sizes.height() * line_size]
     {
@@ -35,7 +35,7 @@ void test_pixspan() noexcept
     static_assert(line_size == image_span.line_size());
 
     {
-        size_t index_line{ 0u };
+        size_t index_line{ 0uz };
         for (const auto line : image_span)
         {
             const auto test_line_data = image + size_mul<line_size>(index_line);
@@ -55,7 +55,7 @@ void test_pixspan() noexcept
 
     {
         uint8_t temp_image[std::size(image) - line_size]{};
-        constexpr auto cropped_height = image_sizes.height() - 1_uz;
+        constexpr auto cropped_height = image_sizes.height() - 1uz;
         lumpixspan temp_image_span{ std::data(temp_image), image_sizes.width(), cropped_height };
 
         const auto cropped_size = temp_image_span.store(image_span);
@@ -102,7 +102,7 @@ void test_pixspan() noexcept
             D_ASSERT(unalign_temp_image_span.line_size() == temp_image_span.line_size());
 
             {
-                size_t index_line{ 0u };
+                size_t index_line{ 0uz };
                 for (const auto line : unalign_temp_image_span)
                 {
                     const auto test_line_data = temp_image + size_mul<line_size>(index_line);

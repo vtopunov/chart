@@ -68,8 +68,8 @@ namespace
     private:
         void _store_content_sizes(pxsizes content_sizes) const noexcept
         {
-            const auto rect_sizes = content_sizes / 2u;
-            lib_.position((content_sizes - rect_sizes) / 2u);
+            const auto rect_sizes = content_sizes / 2_npx;
+            lib_.position((content_sizes - rect_sizes) / 2_npx);
             lib_.sizes(rect_sizes);
         }
 

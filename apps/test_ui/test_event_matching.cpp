@@ -161,14 +161,17 @@ void test_event_matching() noexcept
 
     {
         no_processor noproc{};
-        static_assert(std::is_same_v<decltype(ui::invoke_event(noproc, se12)), std::nullopt_t>);
+        const auto r = ui::invoke_event(noproc, se12);
+        static_assert(std::is_same_v<decltype(r), const ui::event_result_opt_t>);
+        D_ASSERT(!r.has_value() && std::nullopt == r);
     }
 
     {
         const_event_processor cproc{};
         const auto r = ui::invoke_event(cproc, se12);
-        D_ASSERT(1u == cproc.const_count_call);
-        D_ASSERT(0u == cproc.mutable_count_call);
+        D_ASSERT(!r.has_value() && std::nullopt == r);
+        D_ASSERT(1uz == cproc.const_count_call);
+        D_ASSERT(0uz == cproc.mutable_count_call);
     }
 
     {
@@ -178,7 +181,7 @@ void test_event_matching() noexcept
             const auto r = ui::invoke_event(erproc, se12);
             static_assert(std::is_same_v<decltype(r), const ui::event_result_opt_t>);
             D_ASSERT(r.has_value() && (test_r == *r) && (test_r == erproc.result));
-            D_ASSERT(1u == erproc.count_call);
+            D_ASSERT(1uz == erproc.count_call);
         }
 
         {
@@ -187,7 +190,7 @@ void test_event_matching() noexcept
             const auto r = ui::invoke_event(erproc, se12);
             static_assert(std::is_same_v<decltype(r), const ui::event_result_opt_t>);
             D_ASSERT(r.has_value() && (test_r == *r) && (test_r == erproc.result));
-            D_ASSERT(1u == erproc.count_call);
+            D_ASSERT(1uz == erproc.count_call);
         }
 
         {
@@ -196,7 +199,7 @@ void test_event_matching() noexcept
             event_result_processor<ui::event_result_t*> erproc{ .result{ as_mutable_pointer(test_r) } };
             const auto r = ui::invoke_event(erproc, se12);
             static_assert(std::is_same_v<decltype(r), const no_convertible_t>);
-            D_ASSERT(1u == erproc.count_call);
+            D_ASSERT(1uz == erproc.count_call);
         }
 
         {
@@ -204,7 +207,7 @@ void test_event_matching() noexcept
             const auto r = ui::invoke_event(erproc, se12);
             static_assert(std::is_same_v<decltype(r), const ui::event_result_opt_t>);
             D_ASSERT(!r.has_value() && r == erproc.result && std::nullopt == r);
-            D_ASSERT(1u == erproc.count_call);
+            D_ASSERT(1uz == erproc.count_call);
         }
 
         {
@@ -213,16 +216,16 @@ void test_event_matching() noexcept
             const auto r = ui::invoke_event(erproc, se12);
             static_assert(std::is_same_v<decltype(r), const ui::event_result_opt_t>);
             D_ASSERT(r.has_value() && (test_r == *r) && (test_r == erproc.result));
-            D_ASSERT(1u == erproc.count_call);
+            D_ASSERT(1uz == erproc.count_call);
         }
 
         {
             constexpr ui::event_result_t test_r{ 123 };
             event_result_processor<ui::event_result_opt_t> erproc{ .result{ test_r } };
             const auto r = ui::invoke_event(erproc, static_cast<const ui::event&>(se12));
-            static_assert(std::is_same_v<decltype(r), const std::nullopt_t>);
+            static_assert(std::is_same_v<decltype(r), const ui::event_result_opt_t>);
             D_ASSERT(erproc.result.has_value() && (r != erproc.result) && (test_r == erproc.result));
-            D_ASSERT(0u == erproc.count_call);
+            D_ASSERT(0uz == erproc.count_call);
         }
     }
 
@@ -231,7 +234,7 @@ void test_event_matching() noexcept
         const auto r = ui::invoke_event(sproc, se12);
         static_assert(std::is_same_v<decltype(r), const ui::event_result_opt_t>);
         D_ASSERT(std::nullopt == r);
-        D_ASSERT(1u == sproc.count_call);
+        D_ASSERT(1uz == sproc.count_call);
         D_ASSERT(sproc.last_se.has_value() && (se12.sizes() == sproc.last_se->sizes()));
     }
 
@@ -241,7 +244,7 @@ void test_event_matching() noexcept
         const auto r = ui::invoke_event(sproc, se23);
         static_assert(std::is_same_v<decltype(r), const ui::event_result_opt_t>);
         D_ASSERT(r == sproc.result && r.has_value() && test_r == *r);
-        D_ASSERT(1u == sproc.count_call);
+        D_ASSERT(1uz == sproc.count_call);
         D_ASSERT(sproc.last_se.has_value() && (se23.sizes() == sproc.last_se->sizes()));
     }
 
@@ -252,8 +255,8 @@ void test_event_matching() noexcept
         const auto r = ui::invoke_event(esproc, se23);
         static_assert(std::is_same_v<decltype(r), const ui::event_result_opt_t>);
         D_ASSERT(r == esproc.result && r.has_value() && test_r == *r);
-        D_ASSERT(0u == esproc.count_event_call);
-        D_ASSERT(1u == esproc.count_size_event_call);
+        D_ASSERT(0uz == esproc.count_event_call);
+        D_ASSERT(1uz == esproc.count_size_event_call);
         D_ASSERT(esproc.last_se.has_value() && (se23.sizes() == esproc.last_se->sizes()));
     }
 
@@ -264,7 +267,7 @@ void test_event_matching() noexcept
         const auto r = call_c_event(ceproc, ce);
         static_assert(std::is_same_v<decltype(r), const ui::event_result_opt_t>);
         D_ASSERT(r == ceproc.result && r.has_value() && test_r == *r);
-        D_ASSERT(1u == ceproc.count_call);
+        D_ASSERT(1uz == ceproc.count_call);
     }
 
     {
@@ -274,7 +277,7 @@ void test_event_matching() noexcept
         const auto r = call_c_event(cesubproc, ces);
         static_assert(std::is_same_v<decltype(r), const ui::event_result_opt_t>);
         D_ASSERT(r == cesubproc.result && r.has_value() && test_r == *r);
-        D_ASSERT(1u == cesubproc.count_call);
+        D_ASSERT(1uz == cesubproc.count_call);
     }
 
     {
@@ -284,6 +287,6 @@ void test_event_matching() noexcept
         const auto r = call_c_event(cebsubproc, cebs);
         static_assert(std::is_same_v<decltype(r), const ui::event_result_opt_t>);
         D_ASSERT(r == cebsubproc.result && r.has_value() && test_r == *r);
-        D_ASSERT(1u == cebsubproc.count_call);
+        D_ASSERT(1uz == cebsubproc.count_call);
     }
 }

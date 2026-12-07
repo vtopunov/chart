@@ -181,30 +181,30 @@ namespace gl
             case glsl_typeid::vec2f:
             case glsl_typeid::vec2i:
             case glsl_typeid::vec2b:
-                return 2u;
+                return 2uz;
 
             case glsl_typeid::vec3f:
             case glsl_typeid::vec3i:
             case glsl_typeid::vec3b:
-                return 3u;
+                return 3uz;
 
             case glsl_typeid::vec4f:
             case glsl_typeid::vec4i:
             case glsl_typeid::vec4b:
             case glsl_typeid::mat2f:
-                return 4u;
+                return 4uz;
 
             case glsl_typeid::mat3f:
-                return 3u * 3u;
+                return 3uz * 3uz;
 
             case glsl_typeid::mat4f:
-                return 4u * 4u;
+                return 4uz * 4uz;
 
             default:
                 break;
         }
 
-        return 1u;
+        return 1uz;
     };
 
     template<glsl_typeid id>
@@ -280,13 +280,13 @@ namespace gl
         {};
 
         template<glsl_typeid id>
-        struct select_glsl_view0<id, 1_uz>
+        struct select_glsl_view0<id, 1uz>
         {
             using type = glsl_type_t<id>;
         };
 
         template<glsl_typeid id>
-        struct select_glsl_view0<id, 0_uz>
+        struct select_glsl_view0<id, 0uz>
         {};
     }
 

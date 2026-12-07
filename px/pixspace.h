@@ -10,7 +10,7 @@ namespace px
         template<size_t L, size_t R>
         using alignment_is_equal = std::bool_constant<L == R>;
 
-        inline constexpr size_t default_alignment{ 4_uz };
+        inline constexpr size_t default_alignment{ 4uz };
         inline constexpr size_t dynamic_alignment{ numeric_max_v<> };
 
         template<size_t Alignment>
@@ -27,14 +27,14 @@ namespace px
 
             if constexpr (px_size < alignment)
             {
-                static_assert((alignment % px_size) == 0_uz);
+                static_assert((alignment % px_size) == 0uz);
 
                 constexpr auto size_line_alignment = alignment / px_size;
                 return size_align< size_line_alignment >(width);
             }
             else
             {
-                static_assert((px_size % alignment) == 0_uz);
+                static_assert((px_size % alignment) == 0uz);
                 return width;
             }
         }

@@ -11,8 +11,8 @@ namespace
     {
         enum class byte0 : uint8_t {};
         enum class byte1 : uint8_t {};
-        static_assert(1_uz == sizeof(byte0));
-        static_assert(1_uz == sizeof(byte1));
+        static_assert(1uz == sizeof(byte0));
+        static_assert(1uz == sizeof(byte1));
 
         using mbyte0_t = std::array<byte0, Size0>;
         using mbyte_t = std::array<byte1, Size1>;
@@ -22,7 +22,7 @@ namespace
 
         std::random_device entropy{};
         std::mt19937_64 random_engine_64{ entropy() };
-        buffer_type b{ std::uniform_int_distribution<size_t>{ 3_uz * Size0, 7_uz * Size0 }(random_engine_64) };
+        buffer_type b{ std::uniform_int_distribution<size_t>{ 3uz * Size0, 7uz * Size0 }(random_engine_64) };
 
         {
             const auto end = static_cast<const std::byte*>(b.cvoid_data()) + size_bytes(b);
@@ -134,15 +134,15 @@ namespace
         D_ASSERT(std::addressof(b.cfront()) == b.data());
 
         static_assert(std::is_same_v<decltype(b.back()), type_t&>);
-        D_ASSERT(std::addressof(b.back()) == (b.data() + b.size() - 1u));
+        D_ASSERT(std::addressof(b.back()) == (b.data() + b.size() - 1uz));
 
         static_assert(std::is_same_v<decltype(std::as_const(b).back()), type_t&>);
         static_assert(std::is_same_v<decltype(b.cback()), const type_t&>);
-        D_ASSERT(std::addressof(std::as_const(b).back()) == (b.data() + b.size() - 1u));
-        D_ASSERT(std::addressof(b.cback()) == (b.data() + b.size() - 1u));
+        D_ASSERT(std::addressof(std::as_const(b).back()) == (b.data() + b.size() - 1uz));
+        D_ASSERT(std::addressof(b.cback()) == (b.data() + b.size() - 1uz));
 
         static_assert(std::is_same_v<decltype(b.cback()), const type_t&>);
-        D_ASSERT(std::addressof(b.cback()) == (b.data() + b.size() - 1u));
+        D_ASSERT(std::addressof(b.cback()) == (b.data() + b.size() - 1uz));
 
         {
             D_ASSERT(b.front() == type_t{ 1 });
@@ -258,10 +258,10 @@ namespace
     template<class T>
     void test_buffer_for() noexcept
     {
-        test_buffer_for_n<T, 10u>();
-        test_buffer_for_n<T, 5u>();
-        test_buffer_for_n<T, 2u>();
-        test_buffer_for_n<T, 1u>();
+        test_buffer_for_n<T, 10uz>();
+        test_buffer_for_n<T, 5uz>();
+        test_buffer_for_n<T, 2uz>();
+        test_buffer_for_n<T, 1uz>();
     }
 
     struct alignas(16) test_int128_t
@@ -285,8 +285,8 @@ namespace
 
 void test_buffer() noexcept
 {
-    static_assert(1_uz == byte_buffer::element_size);
-    static_assert(1_uz == sizeof(decl_value_type_t<byte_buffer>));
+    static_assert(1uz == byte_buffer::element_size);
+    static_assert(1uz == sizeof(decl_value_type_t<byte_buffer>));
     static_assert(std::is_same_v<decl_value_type_t<byte_buffer>, byte_buffer::value_type>);
     static_assert(std::is_same_v<decl_view_type_t<byte_buffer>, byte_buffer::view_type>);
     static_assert(std::is_same_v<decl_null_type_t<byte_buffer>, byte_buffer::null_type>);
@@ -305,11 +305,11 @@ void test_buffer() noexcept
     test_buffer_for<int16_t>();
     test_buffer_for<int8_t>();
     
-    test_interpret<4_uz, 4_uz>();
-    test_interpret<8_uz, 4_uz>();
-    test_interpret<4_uz, 8_uz>();
-    test_interpret<4_uz, 1_uz>();
-    test_interpret<1_uz, 4_uz>();
-    test_interpret<5_uz, 11_uz>();
-    test_interpret<11_uz, 5_uz>();
+    test_interpret<4uz, 4uz>();
+    test_interpret<8uz, 4uz>();
+    test_interpret<4uz, 8uz>();
+    test_interpret<4uz, 1uz>();
+    test_interpret<1uz, 4uz>();
+    test_interpret<5uz, 11uz>();
+    test_interpret<11uz, 5uz>();
 }

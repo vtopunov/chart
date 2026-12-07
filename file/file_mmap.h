@@ -35,13 +35,13 @@ namespace file
                         invalidfile,
                         nullptr,
                         nullptr,
-                        0u
+                        0uz
                     }
 #else
                     _private_detail
                     {
                         nullptr,
-                        0u,
+                        0uz,
                         invalidfile
                     }
 #endif

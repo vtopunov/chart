@@ -119,8 +119,8 @@ namespace font_cache
             };
         };
 
-        using mmaps_cache = cache_storage<mmap_item, 6_uz>;
-        using faces_cache = cache_storage<face_item, 6_uz>;
+        using mmaps_cache = cache_storage<mmap_item, 6uz>;
+        using faces_cache = cache_storage<face_item, 6uz>;
         using faces_pointer = typename faces_cache::pointer;
 
         [[nodiscard]]

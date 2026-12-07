@@ -66,14 +66,14 @@ namespace private_detail_shader_library
 
     protected:
         static constexpr size_t _count_of_locations{ CountOfLocations };
-        static_assert(0_uz < _count_of_locations);
+        static_assert(0uz < _count_of_locations);
 
         struct write_location_ref
         {
             mutable gl::uniform_location* p_current;
 
 #if D_IS_DEBUG
-            mutable size_t debug_index_{ 0_uz };
+            mutable size_t debug_index_{ 0uz };
 #endif
 
             constexpr void operator () (gl::uniform_location loc) const noexcept
@@ -100,7 +100,7 @@ namespace private_detail_shader_library
     };
 
     template<>
-    class program_locations<0_uz> : public program_base
+    class program_locations<0uz> : public program_base
     {
     public:
         constexpr program_locations() noexcept = default;
@@ -116,7 +116,7 @@ namespace private_detail_shader_library
     {
     public:
         using exports_pack_type = ExportsPack;
-        static_assert(0_uz < ttypes_size_v<exports_pack_type>);
+        static_assert(0uz < ttypes_size_v<exports_pack_type>);
 
     protected:
         [[nodiscard]] bool _load(gl::vertex_source_view vs, gl::fragment_source_view fs) noexcept

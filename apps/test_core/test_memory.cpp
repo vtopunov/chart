@@ -9,14 +9,14 @@ void test_memory() noexcept
     constexpr auto p_ma_pp = std::next(p_ma);
 
     constexpr span<const char> p_first_ma{ p_ma, sizeof(ma) - ma_line_size };
-    static_assert(is_newmem(p_ma, p_ma, 0u));
-    static_assert(!is_newmem(p_ma, p_ma, 1u));
-    static_assert(is_newmem(p_ma_pp, p_ma_pp, 0u));
-    static_assert(!is_newmem(p_ma_pp, p_ma_pp, 1u));
-    static_assert(is_newmem(p_ma, p_ma_pp, 1u));
-    static_assert(is_newmem(p_ma_pp, p_ma, 1u));
-    static_assert(is_newmem(p_ma_pp, std::prev(p_ma_pp), 1u));
-    static_assert(is_newmem(std::prev(p_ma_pp), p_ma_pp, 1u));
+    static_assert(is_newmem(p_ma, p_ma, 0uz));
+    static_assert(!is_newmem(p_ma, p_ma, 1uz));
+    static_assert(is_newmem(p_ma_pp, p_ma_pp, 0uz));
+    static_assert(!is_newmem(p_ma_pp, p_ma_pp, 1uz));
+    static_assert(is_newmem(p_ma, p_ma_pp, 1uz));
+    static_assert(is_newmem(p_ma_pp, p_ma, 1uz));
+    static_assert(is_newmem(p_ma_pp, std::prev(p_ma_pp), 1uz));
+    static_assert(is_newmem(std::prev(p_ma_pp), p_ma_pp, 1uz));
 
     for (const auto& line : ma)
     {

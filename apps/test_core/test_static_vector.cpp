@@ -16,7 +16,7 @@ namespace
 
 void test_static_vector() noexcept
 {
-    constexpr auto size = 4_uz;
+    constexpr auto size = 4uz;
     static_vector<int, size> sv;
     D_ASSERT(0 == sv.size());
     D_ASSERT(size == sv.capacity());
@@ -43,7 +43,7 @@ void test_static_vector() noexcept
             constexpr auto n_abc_small = u_next('z') - 'a';
             static_assert(n_abc == n_abc_small);
 
-            std::array<char, 2u * n_abc> test{};
+            std::array<char, 2uz * n_abc> test{};
 
             for (char i = '\0'; i < n_abc; ++i)
             {
@@ -71,7 +71,7 @@ void test_static_vector() noexcept
             {
                 constexpr auto static_size = bad_alloc_msg_sv.size() / 2;
                 static_assert(static_size < bad_alloc_msg_sv.size());
-                constexpr auto bad_alloc_half_msg_sv = bad_alloc_msg_sv.substr(0u, static_size);
+                constexpr auto bad_alloc_half_msg_sv = bad_alloc_msg_sv.substr(0uz, static_size);
 
                 static_vector<char, static_size> bad_alloc_test(
                     msg_abc,

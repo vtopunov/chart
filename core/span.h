@@ -117,7 +117,7 @@ struct span_data_impl<T, dynamic_extent>
 {
     using pointer = T*;
     pointer data_{ nullptr };
-    size_t size_{ 0u };
+    size_t size_{ 0uz };
 
     D_DEFAULT_ALL_CAEQ(span_data_impl);
 
@@ -272,15 +272,15 @@ public:
     [[nodiscard]]
     constexpr reference front() const noexcept
     {
-        D_ASSERT(0u < size_);
+        D_ASSERT(0uz < size_);
         return *data_;
     }
 
     [[nodiscard]]
     constexpr reference back() const noexcept
     {
-        D_ASSERT(0u < size_);
-        return data_[size_ - 1u];
+        D_ASSERT(0uz < size_);
+        return data_[size_ - 1uz];
     }
 
     [[nodiscard]]
@@ -389,7 +389,7 @@ constexpr OutIt copy(const span<const InT, Extent> sp, OutIt out) noexcept
 }
 
 template<class SpanValueT, size_t Extent, class T>
-[[nodiscard]] constexpr size_t find_n(const span<const SpanValueT, Extent> sp, const T& value, size_t pos = 0u) noexcept
+[[nodiscard]] constexpr size_t find_n(const span<const SpanValueT, Extent> sp, const T& value, size_t pos = 0uz) noexcept
 {
     D_ASSERT(pos <= sp.size());
 

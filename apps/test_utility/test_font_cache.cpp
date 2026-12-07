@@ -37,7 +37,7 @@ namespace
         std::array<name_npx, names_npxs_size> result{};
 
         {
-            size_t index = 0u;
+            size_t index = 0uz;
             for (const auto npx : npxs)
             {
                 for (const auto name : names)
@@ -179,7 +179,7 @@ namespace
                 fonts[--i].reset();
             }
 
-            constexpr auto back_i = fonts.size() - 1_uz;
+            constexpr auto back_i = fonts.size() - 1uz;
             for (size_t i = 0; i < fonts.size(); ++i)
             {
                 const auto [name, px] = names_npxs[i];

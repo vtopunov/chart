@@ -121,13 +121,13 @@ namespace
 
         constexpr auto prev_i = [] (size_t i) noexcept
         {
-            constexpr auto back_i = n_arg - 1u;
+            constexpr auto back_i = n_arg - 1uz;
             return (i + back_i) % n_arg;
         };
 
         constexpr auto next_i = [] (size_t i) noexcept
         {
-            return (i + 1u) % n_arg;
+            return (i + 1uz) % n_arg;
         };
 
         const auto test_node = [&args_ptr_array] (const intrusive_node* tested_node, size_t node_i) noexcept

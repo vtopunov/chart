@@ -115,7 +115,7 @@ namespace px
 
                 [[nodiscard]] constexpr const size_t index() const noexcept
                 {
-                    constexpr auto shade_bits = 8u * sizeof(luminance_t);
+                    constexpr auto shade_bits = 8uz * sizeof(luminance_t);
                     return static_cast<const size_t>(index_shade >> shade_bits);
                 }
 
@@ -446,7 +446,7 @@ namespace px
         {
             auto cached_result = invalid_antialiasing_line_result;
             auto p0 = value2px(values.front());
-            for (const auto& p : values.subspan(1u))
+            for (const auto& p : values.subspan(1uz))
             {
                 const auto p1 = value2px(p);
                 {

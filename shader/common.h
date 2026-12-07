@@ -131,8 +131,8 @@ namespace shader_common
                 static_assert(!std::is_empty_v<Lib>);
                 static_assert(std::is_base_of_v<Interface, Lib>);
                 static_assert(sizeof(Lib) >= sizeof(Interface));
-                static_assert(1_uz == ttypes_size_v<Interface>);
-                static_assert(std::is_same_v<Lib, ttypes_element_t<0_uz, Interface> >);
+                static_assert(1uz == ttypes_size_v<Interface>);
+                static_assert(std::is_same_v<Lib, ttypes_element_t<0uz, Interface> >);
                 return static_cast<const Lib&>(lib_interface);
             }
         }

@@ -280,7 +280,7 @@ static_assert(size_overflow_maxi < numeric_max_v<size_t>);
 template<size_t mul>
 [[nodiscard]] constexpr bool has_size_mul(const size_t size) noexcept
 {
-    static_assert(mul > 0_uz);
+    static_assert(mul > 0uz);
     constexpr auto overflow = size_overflow_maxi / mul;
     return size <= overflow;
 }
@@ -296,7 +296,7 @@ template<size_t add>
 template<size_t mul, size_t add>
 [[nodiscard]] constexpr bool has_size_mul_add(const size_t size) noexcept
 {
-    static_assert(mul > 0_uz);
+    static_assert(mul > 0uz);
     static_assert(add <= size_overflow_maxi);
     constexpr auto overflow = (size_overflow_maxi - add) / mul;
     return size <= overflow;
@@ -306,7 +306,7 @@ template<size_t mul, size_t add>
 template<size_t mul>
 [[nodiscard]] constexpr size_t size_mul(const size_t size) noexcept
 {
-    static_assert(mul > 0_uz);
+    static_assert(mul > 0uz);
     D_ASSERT(has_size_mul<mul>(size));
     return size * mul;
 }
@@ -349,10 +349,10 @@ template<class T>
 template<size_t align>
 [[nodiscard]] constexpr size_t size_align(const size_t size) noexcept
 {
-    static_assert(align > 0_uz);
+    static_assert(align > 0uz);
 
-    constexpr auto rem = align - 1_uz;
-    static_assert((align & rem) == 0_uz);
+    constexpr auto rem = align - 1uz;
+    static_assert((align & rem) == 0uz);
 
     constexpr auto mask = ~rem;
     return size_add<rem>(size) & mask;
@@ -394,8 +394,8 @@ template<class L, class R>
 template<size_t ElementSize, size_t NewElementSize>
 [[nodiscard]] constexpr size_t reinterpret_size(const size_t size) noexcept
 {
-    static_assert(0_uz < ElementSize);
-    static_assert(0_uz < NewElementSize);
+    static_assert(0uz < ElementSize);
+    static_assert(0uz < NewElementSize);
 
     constexpr auto element_size = ElementSize;
     constexpr auto new_element_size = NewElementSize;
