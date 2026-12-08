@@ -35,7 +35,7 @@ namespace widget
             }
         }
 
-        constexpr dummy apply(no_overload) const noexcept
+        static constexpr dummy apply(no_overload) noexcept
         {
             return dummy_v;
         }

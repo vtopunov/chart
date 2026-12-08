@@ -15,7 +15,7 @@ struct instance_default_t
 template<class T>
 struct instance_default_t<T, std::enable_if_t<std::is_default_constructible_v<T>> >
 {
-    [[nodiscard]] constexpr T operator () () const noexcept
+    [[nodiscard]] static constexpr T operator () () noexcept
     {
         return T{};
     }

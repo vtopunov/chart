@@ -244,7 +244,7 @@ namespace chart
             const items_ref_tuple items;
 
             [[nodiscard]]
-            constexpr event_result operator () (const ui::size_event&) const noexcept
+            static constexpr event_result operator () (const ui::size_event&) noexcept
             {
                 return event_result::redraw;
             }
@@ -339,7 +339,7 @@ namespace chart
             }
 
             template<class Fn>
-            constexpr decltype(auto) apply(Fn&& fn) const noexcept
+            static constexpr decltype(auto) apply(Fn&& fn) noexcept
             {
                 return widget::ex_context_v<
                     redraw_event_type,

@@ -14,7 +14,7 @@ namespace widget
     struct ex_context_enumerator
     {
         template<class... Args>
-        constexpr dummy operator () (const Args&...) const noexcept
+        static constexpr dummy operator () (const Args&...) noexcept
         {
             return dummy_v;
         }

@@ -70,7 +70,7 @@
 inline constexpr struct
 {
     template<class T>
-    constexpr void operator () ([[maybe_unused]] const T& expression_result) const noexcept
+    static constexpr void operator () ([[maybe_unused]] const T& expression_result) noexcept
     {
         D_ASSUME(expression_result);
     }
@@ -257,7 +257,7 @@ class shared_resource;
 struct nothing
 {
     template<class... Args>
-    constexpr void operator () (const Args&...) const noexcept {}
+    static constexpr void operator () (const Args&...) noexcept {}
 };
 
 template<class...>

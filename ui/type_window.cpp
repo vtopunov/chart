@@ -127,7 +127,7 @@ namespace ui
         }
     };
 
-    void window_type_resource_deleter::operator()(type_window_resource type) const noexcept
+    void window_type_resource_deleter::operator()(type_window_resource type) noexcept
     {
         if (type)
         {

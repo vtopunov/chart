@@ -319,7 +319,7 @@ namespace ui
         return left != right.keys;
     }
 
-    constexpr mouse_keys touchpad_dummy_mouse_keys{ mouse_keys::lbutton };
+    inline constexpr mouse_keys touchpad_dummy_mouse_keys{ mouse_keys::lbutton };
 
     class mouse_event : public pointer_event
     {

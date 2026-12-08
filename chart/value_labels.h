@@ -60,7 +60,7 @@ namespace chart
         font_cache::cached_face font{ font_cache::default_font() };
         point2d<gl::texture2d_owner> tex_axis{};
 
-        constexpr void operator () (pxrectangle& geometry) const noexcept
+        static constexpr void operator () (pxrectangle& geometry) noexcept
         {
             constexpr auto margins_move = margins.left_top();
             constexpr auto margins_zoomout = margins_move + margins.right_bottom();
@@ -171,7 +171,7 @@ namespace chart
             }
         }
 
-        void operator () (const shader_embed::luminance_texture& shdr, const pxrectangle& geometry) noexcept
+        void operator () (const shader_embed::luminance_texture& shdr, const pxrectangle& geometry) const noexcept
         {
             const auto space_axis = space(geometry);
 

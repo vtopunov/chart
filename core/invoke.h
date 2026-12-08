@@ -102,7 +102,7 @@ inline constexpr bool is_invocable_v = ::is_invocable<Fn, Args...>::value;
 
 struct make_no_invocable
 {
-    constexpr no_invocable_t operator () () const noexcept
+    static constexpr no_invocable_t operator () () noexcept
     {
         return no_invocable;
     }
@@ -110,7 +110,7 @@ struct make_no_invocable
 
 struct make_no_convertible
 {
-    constexpr no_convertible_t operator () () const noexcept
+    static constexpr no_convertible_t operator () () noexcept
     {
         return no_convertible;
     }
@@ -118,7 +118,7 @@ struct make_no_convertible
 
 struct make_no_convertible_for
 {
-    constexpr no_convertible_t operator () (no_overload) const noexcept
+    static constexpr no_convertible_t operator () (no_overload) noexcept
     {
         return no_convertible;
     }
@@ -133,18 +133,14 @@ template
 >
 struct invoke_if_exist_r_t
 {
-    D_NO_UNIQUE_ADDRESS DefaultNoInvocable default_no_invocable;
-    D_NO_UNIQUE_ADDRESS DefaultNoConvertibleVoid default_no_convertible_void;
-    D_NO_UNIQUE_ADDRESS DefaultNoConvertible default_no_convertible;
-
     template<class Fn, class... Args>
-    constexpr decltype(auto) operator () (Fn&& fn, Args&&... args) const noexcept
+    static constexpr decltype(auto) operator () (Fn&& fn, Args&&... args) noexcept
     {
         using invoke_R = ::invoke_if_exist_result_t<Fn, Args...>;
 
         if constexpr (is_invalid_invoke_result_v<invoke_R>)
         {
-            return default_no_invocable();
+            return default_v<DefaultNoInvocable>();
         }
         else
         {
@@ -163,11 +159,11 @@ struct invoke_if_exist_r_t
                     if constexpr (std::is_void_v<invoke_R>)
                     {
                         ::invoke_if_exist(std::forward<Fn>(fn), std::forward<Args>(args)...);
-                        return default_no_convertible_void();
+                        return default_v<DefaultNoConvertibleVoid>();
                     }
                     else
                     {
-                        return default_no_convertible(::invoke_if_exist(std::forward<Fn>(fn), std::forward<Args>(args)...));
+                        return default_v<DefaultNoConvertible>(::invoke_if_exist(std::forward<Fn>(fn), std::forward<Args>(args)...));
                     }
                 }
             }
@@ -176,20 +172,10 @@ struct invoke_if_exist_r_t
 };
 
 template<class R, class Or>
-struct invoke_if_exist_r_or_t : invoke_if_exist_r_t<R, Or, Or>
-{
-    constexpr invoke_if_exist_r_or_t() noexcept = default;
-
-    constexpr explicit invoke_if_exist_r_or_t(const Or& fn_or) noexcept
-        : invoke_if_exist_r_t<R, Or, Or>{ fn_or, fn_or }
-    {}
-};
+using invoke_if_exist_r_or_t = invoke_if_exist_r_t<R, Or, Or>;
 
 template<class R>
 using invoke_if_exist_r_or_default_t = invoke_if_exist_r_or_t<R, instance_default_t<R> >;
-
-template <class Or>
-invoke_if_exist_r_or_t(Or&&) -> invoke_if_exist_r_or_t<std::decay_t<std::invoke_result_t<Or>>, Or>;
 
 template<class R>
 inline constexpr invoke_if_exist_r_t<R> invoke_if_exist_r{};

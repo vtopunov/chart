@@ -54,7 +54,7 @@ namespace gl
 
     struct texture_resource_deleter
     {
-        void operator () (texture_resource texture) const noexcept;
+        static void operator () (texture_resource texture) noexcept;
     };
 
     inline void bind_texture(texture_target target, texture_resource texture) noexcept

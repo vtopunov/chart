@@ -202,7 +202,7 @@ namespace gl
         return compile_status(shader);
     }
 
-    void shader_resource_deleter::operator()(shader_resource shader) const noexcept
+    void shader_resource_deleter::operator()(shader_resource shader) noexcept
     {
         glDeleteShader(to_underlying(shader));
     }
@@ -251,7 +251,7 @@ namespace gl
         return static_cast<program_resource>(programi);
     }
 
-    void program_resource_deleter::operator()(program_resource program) const noexcept
+    void program_resource_deleter::operator()(program_resource program) noexcept
     {
         glDeleteProgram(to_underlying(program));
     }

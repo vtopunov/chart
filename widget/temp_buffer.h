@@ -43,7 +43,7 @@ namespace widget
         [[nodiscard]]
         basic_buffer_view<luminance_t> try_get_reserve(size_t size_bytes) noexcept;
 
-        constexpr dummy apply(no_overload) const noexcept
+        static constexpr dummy apply(no_overload) noexcept
         {
             return dummy_v;
         }

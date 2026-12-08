@@ -24,7 +24,7 @@ namespace ui
         {
             if (app)
             {
-                constexpr size_t max_number_of_checks{ 255 };
+                constexpr size_t max_number_of_checks{ 255uz };
                 constexpr int retry_check_timeout_ms{ 500 };
 
                 app->onAppCmd = nullptr;
@@ -51,7 +51,7 @@ namespace ui
         }
     }
 
-    void window_type_resource_deleter::operator()(type_window_resource type) const noexcept
+    void window_type_resource_deleter::operator()(type_window_resource type) noexcept
     {
         if (type)
         {

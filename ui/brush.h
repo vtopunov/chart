@@ -21,7 +21,7 @@ namespace ui
 #ifdef D_OS_WINDOWS
     struct gdi_object_deleter
     {
-        void operator () (gdi_object_handle_t o) const noexcept;
+        static void operator () (gdi_object_handle_t o) noexcept;
     };
 
     using unique_brush = unique_resource<brush_handle_t, gdi_object_deleter>;

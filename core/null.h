@@ -144,7 +144,7 @@ namespace private_detail_null
         template<class NullT>
         struct instance_null_t
         {
-            [[nodiscard]] constexpr NullT operator () () const noexcept
+            [[nodiscard]] static constexpr NullT operator () () noexcept
             {
                 if constexpr (std::is_default_constructible_v<NullT>)
                 {
@@ -171,7 +171,7 @@ namespace private_detail_null
         template<class T>
         struct instance_for_null_t
         {
-            [[nodiscard]] constexpr T operator () () const noexcept
+            [[nodiscard]] static constexpr T operator () () noexcept
             {
                 if constexpr (std::is_void_v<T>)
                 {

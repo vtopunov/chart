@@ -51,7 +51,7 @@ namespace file
 
         struct deleter_type
         {
-            void operator () (file_mmap_resource resource) const noexcept;
+            static void operator () (file_mmap_resource resource) noexcept;
         };
 
         [[nodiscard]]

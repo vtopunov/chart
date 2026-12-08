@@ -5,7 +5,7 @@
 
 namespace ui
 {
-    void gdi_object_deleter::operator()(gdi_object_handle_t o) const noexcept
+    void gdi_object_deleter::operator()(gdi_object_handle_t o) noexcept
     {
         if (o)
         {

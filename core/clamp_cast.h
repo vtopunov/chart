@@ -80,7 +80,7 @@ namespace private_detail_clamp_cast
     struct no_round_fn
     {
         template<class Source>
-        [[nodiscard]] constexpr Source operator () (Source v) const noexcept
+        [[nodiscard]] static constexpr Source operator () (Source v) noexcept
         {
             return v;
         }

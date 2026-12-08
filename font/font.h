@@ -21,7 +21,7 @@ namespace font
 
     struct face_deleter
     {
-        void operator () (face_resource face) const noexcept;
+        static void operator () (face_resource face) noexcept;
     };
 
     using face = unique_resource<face_resource, face_deleter>;

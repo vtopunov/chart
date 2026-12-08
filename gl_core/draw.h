@@ -213,7 +213,7 @@ namespace gl
 
     struct buffer_resource_deleter
     {
-        void operator () (buffer_resource buffer) const noexcept;
+        static void operator () (buffer_resource buffer) noexcept;
     };
 
     enum class buffer_target : GLenum

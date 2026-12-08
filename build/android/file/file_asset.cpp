@@ -21,7 +21,7 @@ namespace file
 
             struct asset_deleter
             {
-                void operator()(os::asset_handle_t asset) const noexcept
+                static void operator()(os::asset_handle_t asset) noexcept
                 {
                     if (asset)
                     {
@@ -48,10 +48,9 @@ namespace file
             }
         }
 
-        void asset_mmap_resource_deleter::operator()(const asset_mmap_resource& asset) const noexcept
+        void asset_mmap_resource_deleter::operator()(const asset_mmap_resource& asset) noexcept
         {
-            constexpr asset_deleter close{};
-            close(asset.asset_);
+            default_v<asset_deleter>(asset.asset_);
         }
 
         asset_mmap mmap(path_zstring_view path) noexcept

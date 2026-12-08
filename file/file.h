@@ -58,7 +58,7 @@ namespace file
 
         struct deleter_type
         {
-            void operator () (file_resource resource) const noexcept;
+            static void operator () (file_resource resource) noexcept;
         };
 
         file_resource_descriptor_t fd;

@@ -62,7 +62,7 @@ namespace file
 #if defined(D_OS_ANDROID)
         struct asset_mmap_resource_deleter
         {
-            void operator () (const asset_mmap_resource& asset_or_file) const noexcept;
+            static void operator () (const asset_mmap_resource& asset_or_file) noexcept;
         };
 
         using asset_mmap = unique_resource<asset_mmap_resource, asset_mmap_resource_deleter>;

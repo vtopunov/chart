@@ -222,7 +222,7 @@ namespace ui
 
     struct window_resource_deleter
     {
-        void operator () (window_handle_t window) const noexcept
+        static void operator () (window_handle_t window) noexcept
         {
             close(window);
         }

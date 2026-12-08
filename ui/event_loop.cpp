@@ -21,7 +21,7 @@ namespace ui
             (
                 0u,
                 nullptr,
-                clamp_cast<dword_t>(timeout.count()),
+                clamp_cast<dword_t>(to_unsigned(timeout.count())),
                 QS_ALLEVENTS,
                 MWMO_ALERTABLE
             );

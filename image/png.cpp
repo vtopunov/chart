@@ -33,7 +33,7 @@ namespace image
     }
 
 
-    void png_resource_deleter::operator()(png_resource png) const noexcept
+    void png_resource_deleter::operator()(png_resource png) noexcept
     {
         spng_ctx_free(png);
     }

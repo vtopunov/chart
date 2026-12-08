@@ -79,7 +79,7 @@ namespace gl
         return {};
     }
 
-    void buffer_resource_deleter::operator()(buffer_resource gl_buffer) const noexcept
+    void buffer_resource_deleter::operator()(buffer_resource gl_buffer) noexcept
     {
         glDeleteBuffers(1, &gl_buffer.d);
     }

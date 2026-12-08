@@ -130,7 +130,7 @@ namespace small_vector_exceptions
 
     inline constexpr struct
     {
-        void operator () () const noexcept
+        static void operator () () noexcept
         {
             D_ASSERT(ENOMEM);
             errno = ENOMEM;
@@ -140,7 +140,7 @@ namespace small_vector_exceptions
     inline constexpr struct
     {
         template<class T>
-        size_t operator () (T* data, size_t new_size) const noexcept
+        static size_t operator () (T* data, size_t new_size) noexcept
         {
             constexpr span<const char, bad_alloc_msg_len> bad_alloc_msg_span{ bad_alloc_msg };
             const auto msg = bad_alloc_msg_span.first(std::min(bad_alloc_msg_span.size(), new_size));

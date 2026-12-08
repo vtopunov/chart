@@ -444,7 +444,7 @@ namespace private_detail_argb_color
     struct plus
     {
         template<class L, class R>
-        [[nodiscard]] constexpr decltype(auto) operator () (const L& left, const R& right) const noexcept
+        [[nodiscard]] static constexpr decltype(auto) operator () (const L& left, const R& right) noexcept
         {
             return left + right;
         }
@@ -453,7 +453,7 @@ namespace private_detail_argb_color
     struct minus
     {
         template<class L, class R>
-        [[nodiscard]] constexpr decltype(auto) operator () (const L& left, const R& right) const noexcept
+        [[nodiscard]] static constexpr decltype(auto) operator () (const L& left, const R& right) noexcept
         {
             return left - right;
         }
@@ -462,7 +462,7 @@ namespace private_detail_argb_color
     struct multiplies
     {
         template<class L, class R>
-        [[nodiscard]] constexpr decltype(auto) operator () (const L& left, const R& right) const noexcept
+        [[nodiscard]] static constexpr decltype(auto) operator () (const L& left, const R& right) noexcept
         {
             return left * right;
         }
@@ -471,7 +471,7 @@ namespace private_detail_argb_color
     struct divides
     {
         template<class L, class R>
-        [[nodiscard]] constexpr decltype(auto) operator () (const L& left, const R& right) const noexcept
+        [[nodiscard]] static constexpr decltype(auto) operator () (const L& left, const R& right) noexcept
         {
             if constexpr (std::is_integral_v<L> && std::is_integral_v<R>)
             {

@@ -47,7 +47,7 @@ namespace font_cache
     {
         static void unsafe_deref(cached_face_resource notnull_face) noexcept;
 
-        constexpr void operator () (cached_face_resource face) const noexcept
+        static constexpr void operator () (cached_face_resource face) noexcept
         {
             if(face)
             {

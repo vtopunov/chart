@@ -111,7 +111,7 @@ namespace image
 
     struct png_resource_deleter
     {
-        void operator () (png_resource png) const noexcept;
+        static void operator () (png_resource png) noexcept;
     };
 
     using unique_png = unique_resource<png_resource, png_resource_deleter>;

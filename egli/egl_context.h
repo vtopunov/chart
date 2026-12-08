@@ -94,7 +94,7 @@ namespace egli
 
     struct egl_context_resource_collector
     {
-        void operator () (egl_context_resource r) const noexcept;
+        static void operator () (egl_context_resource r) noexcept;
     };
 
     using egl_context = unique_resource<egl_context_resource, egl_context_resource_collector>;
@@ -117,7 +117,7 @@ namespace egli
     private:
         struct collector
         {
-            void operator () (display_surface ds) const noexcept
+            static void operator () (display_surface ds) noexcept
             {
                 D_CHECK(swap_buffers(ds));
             }

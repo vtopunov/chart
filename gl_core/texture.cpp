@@ -49,7 +49,7 @@ namespace gl
         }
     }
 
-    void texture_resource_deleter::operator()(texture_resource texture) const noexcept
+    void texture_resource_deleter::operator()(texture_resource texture) noexcept
     {
         glDeleteTextures(1, &texture.d);
     }

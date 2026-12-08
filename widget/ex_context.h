@@ -9,7 +9,7 @@ namespace widget
     struct ex_context
     {
         template<class Fn, class... Items>
-        constexpr decltype(auto) operator () ([[maybe_unused]] Fn&& fn, [[maybe_unused]] Items&&... items) const noexcept
+        static constexpr decltype(auto) operator () ([[maybe_unused]] Fn&& fn, [[maybe_unused]] Items&&... items) noexcept
         {
             if constexpr (std::is_same_v<ex_context_enumerator, std::remove_cvref_t<Fn>>)
             {

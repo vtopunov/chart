@@ -32,7 +32,7 @@ namespace widget
         void operator () (redraw_event_type e) noexcept;
 
         template<class Fn>
-        constexpr decltype(auto) apply(Fn&& fn) const noexcept
+        static constexpr decltype(auto) apply(Fn&& fn) noexcept
         {
             return ex_context_v<redraw_event_type>(std::forward<Fn>(fn));
         }

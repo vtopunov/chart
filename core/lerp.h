@@ -56,10 +56,10 @@ template<class A0, class A1, class V0, class V1>
     return (value0 * arg1 - value1 * arg0) / (arg1 - arg0);
 }
 
-struct lerp_fun_t
+inline constexpr struct
 {
     template<class A0, class A1, class V0, class V1>
-    [[nodiscard]] constexpr decltype(auto) operator () (const A0& arg0, const A1& arg1, const V0& value0, const V1& value1) const noexcept
+    [[nodiscard]] static constexpr decltype(auto) operator () (const A0& arg0, const A1& arg1, const V0& value0, const V1& value1) noexcept
     {
         return polynomial2
         {
@@ -67,16 +67,13 @@ struct lerp_fun_t
             lerp_shift_value(arg0, arg1, value0, value1)
         };
     }
-};
+} lerp;
 
-struct lerp_scale_fun_t
+inline constexpr struct 
 {
     template<class A0, class A1, class V0, class V1>
-    [[nodiscard]] constexpr decltype(auto) operator () (const A0& arg0, const A1& arg1, const V0& value0, const V1& value1) const noexcept
+    [[nodiscard]] static constexpr decltype(auto) operator () (const A0& arg0, const A1& arg1, const V0& value0, const V1& value1) noexcept
     {
         return polynomial2{ lerp_scale_value(arg0, arg1, value0, value1) };
     }
-};
-
-inline constexpr lerp_fun_t lerp{};
-inline constexpr lerp_scale_fun_t lerp_scale{};
+} lerp_scale;

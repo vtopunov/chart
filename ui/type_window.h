@@ -42,12 +42,11 @@ namespace ui
     };
 
     using nulltypewindow_t = null_t<type_window_resource>;
-
-    constexpr nulltypewindow_t nullwindowtype{};
+    inline constexpr nulltypewindow_t nullwindowtype{};
 
     struct window_type_resource_deleter
     {
-        void operator () (type_window_resource type) const noexcept;
+        static void operator () (type_window_resource type) noexcept;
     };
 
     using shared_type_window = shared_resource<type_window_resource, window_type_resource_deleter>;

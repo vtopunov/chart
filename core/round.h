@@ -8,7 +8,7 @@ namespace private_detail_round
     constexpr struct
     {
         template<class Source>
-        [[nodiscard]] constexpr decltype(auto) operator () (Source v) const noexcept
+        [[nodiscard]] static constexpr decltype(auto) operator () (Source v) noexcept
         {
             return std::round(v);
         }
@@ -17,7 +17,7 @@ namespace private_detail_round
     constexpr struct
     {
         template<class Source>
-        [[nodiscard]] constexpr decltype(auto) operator () (Source v) const noexcept
+        [[nodiscard]] static constexpr decltype(auto) operator () (Source v) noexcept
         {
             return std::ceil(v);
         }
@@ -26,7 +26,7 @@ namespace private_detail_round
     constexpr struct
     {
         template<class Source>
-        [[nodiscard]] constexpr decltype(auto) operator () (Source v) const noexcept
+        [[nodiscard]] static constexpr decltype(auto) operator () (Source v) noexcept
         {
             return std::floor(v);
         }
@@ -35,7 +35,7 @@ namespace private_detail_round
     constexpr struct
     {
         template<class Source>
-        [[nodiscard]] constexpr decltype(auto) operator () (Source v) const noexcept
+        [[nodiscard]] static constexpr decltype(auto) operator () (Source v) noexcept
         {
             return std::trunc(v);
         }

@@ -35,7 +35,7 @@ namespace gl
 
     struct shader_resource_deleter
     {
-        void operator () (shader_resource shader) const noexcept;
+        static void operator () (shader_resource shader) noexcept;
     };
 
     using shader = unique_resource<shader_resource, shader_resource_deleter>;
@@ -85,7 +85,7 @@ namespace gl
 
     struct program_resource_deleter
     {
-        void operator () (program_resource program) const noexcept;
+        static void operator () (program_resource program) noexcept;
     };
 
     using program = unique_resource<program_resource, program_resource_deleter>;

@@ -217,7 +217,7 @@ namespace shader_common
         };
 
         template<class Uni>
-        [[nodiscard]] constexpr location_index<Uni> operator () (const Uni& u) const noexcept
+        [[nodiscard]] static constexpr location_index<Uni> operator () (const Uni& u) noexcept
         {
             return { index_location<Lib>(u) };
         }

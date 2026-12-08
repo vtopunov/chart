@@ -14,15 +14,18 @@ namespace ui
     template<class T>
     [[nodiscard]] milliseconds do_idle(T&& processor) noexcept
     {
-        constexpr invoke_if_exist_r_or_t invoke_or_infinite_duration
+        struct default_idle
         {
-            []() noexcept
+            static constexpr milliseconds operator () () noexcept
             {
                 return infinite;
             }
         };
 
-        return invoke_or_infinite_duration(std::forward<T>(processor), default_v<ui::idle_event>);
+        return default_v<invoke_if_exist_r_or_t<milliseconds, default_idle>>(
+            std::forward<T>(processor), 
+            default_v<ui::idle_event>
+        );
     }
 
 #if defined(D_OS_WINDOWS)

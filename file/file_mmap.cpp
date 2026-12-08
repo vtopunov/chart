@@ -7,7 +7,7 @@
 
 namespace file
 {
-    void file_mmap_resource::deleter_type::operator()(file_mmap_resource resource) const noexcept
+    void file_mmap_resource::deleter_type::operator()(file_mmap_resource resource) noexcept
     {
         const auto& p = resource.private_detail_;
 
@@ -21,8 +21,7 @@ namespace file
             CloseHandle(p.fmmd_);
         }
 
-        constexpr file_resource::deleter_type close{};
-        close(p.file_);
+        default_v<file_resource::deleter_type>(p.file_);
     }
 
     file_mmap mmap(path_zstring_view path) noexcept

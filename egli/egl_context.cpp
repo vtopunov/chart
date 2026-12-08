@@ -219,7 +219,7 @@ namespace egli
         }
     }
 
-    void egl_context_resource_collector::operator()(egl_context_resource r) const noexcept
+    void egl_context_resource_collector::operator()(egl_context_resource r) noexcept
     {
         if (r.display)
         {

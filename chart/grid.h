@@ -109,7 +109,7 @@ namespace chart
         D_NO_UNIQUE_ADDRESS cache_type cache{};
 
         [[nodiscard]]
-        constexpr periodic_value_position operator () (const space_manipulation& sys) const noexcept
+        static constexpr periodic_value_position operator () (const space_manipulation& sys) noexcept
         {
             const auto abs_scale_to_px = md_abs(make_scale_transformation(sys).scale());
             D_ASSERT(md_is_positiven(abs_scale_to_px));

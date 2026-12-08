@@ -63,7 +63,7 @@ namespace private_detail_zero
             static_assert(!std::is_reference_v<T>);
             using zero_value_type = T;
 
-            [[nodiscard]] constexpr T operator () () const noexcept
+            [[nodiscard]] static constexpr T operator () () noexcept
             {
                 return zero_type::operator T();
             }

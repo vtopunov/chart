@@ -42,8 +42,7 @@ public:
 
     constexpr ~unique_resource() noexcept
     {
-        constexpr deleter_type close{};
-        close(std::move(resource_));
+        default_v<deleter_type>(std::move(resource_));
     }
 
     constexpr unique_resource& operator=(unique_resource&& right) noexcept
@@ -246,8 +245,7 @@ private:
     {
         if (is_unique())
         {
-            constexpr deleter_type close{};
-            close(std::move(resource_));
+            default_v<deleter_type>(std::move(resource_));
         }
     }
 

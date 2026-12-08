@@ -96,7 +96,7 @@ namespace font
 
             struct deref_type
             {
-                void operator () (dtor_state state) const noexcept
+                static void operator () (dtor_state state) noexcept
                 {
                     if (dtor_state::enabled == state)
                     {
@@ -171,7 +171,7 @@ namespace font
 
         struct ft_face_deleter
         {
-            void operator()(FT_Face face) const noexcept
+            static void operator()(FT_Face face) noexcept
             {
                 if (face)
                 {
@@ -184,10 +184,9 @@ namespace font
         };
     }
 
-    void face_deleter::operator()(face_resource face) const noexcept
+    void face_deleter::operator()(face_resource face) noexcept
     {
-        constexpr ft_face_deleter ft_deleter{};
-        ft_deleter(face);
+        default_v<ft_face_deleter>(face);
     }
 
     face create_face(const_byte_buffer_view font_storage, pxsizes sizes) noexcept
