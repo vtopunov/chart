@@ -8,7 +8,7 @@
 namespace private_detail_view
 {
     template<class T>
-    using is_small_size = std::bool_constant<sizeof(T) <= small_size_mini>;
+    using is_small_size = std::bool_constant<sizeof(T) <= small_size_min>;
 
     template<class T>
     inline constexpr bool is_view_by_copy_v = std::disjunction_v<

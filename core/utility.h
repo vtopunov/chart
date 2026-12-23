@@ -273,23 +273,25 @@ template<class T>
     return !string || !*string;
 }
 
-
-inline constexpr auto size_overflow_maxi = narrow<size_t>(numeric_max_v<ptrdiff_t>);
-static_assert(size_overflow_maxi < numeric_max_v<size_t>);
+inline constexpr auto size_overflow_ptrdiff_min = static_cast<size_t>((std::min)(numeric_ptrdiff_min, -1z));
+inline constexpr auto size_overflow_ptrdiff_max = narrow<size_t>(numeric_ptrdiff_max);
+static_assert(less_op_for_same(size_overflow_ptrdiff_max, size_overflow_ptrdiff_min));
+inline constexpr auto size_overflow = narrow<size_t>((std::min)(size_overflow_ptrdiff_min, size_overflow_ptrdiff_max) );
+static_assert(less_op_for_same(size_overflow, numeric_max_v<size_t>));
 
 template<size_t mul>
 [[nodiscard]] constexpr bool has_size_mul(const size_t size) noexcept
 {
     static_assert(mul > 0uz);
-    constexpr auto overflow = size_overflow_maxi / mul;
+    constexpr auto overflow = size_overflow / mul;
     return size <= overflow;
 }
 
 template<size_t add>
 [[nodiscard]] constexpr bool has_size_add(const size_t size) noexcept
 {
-    static_assert(add <= size_overflow_maxi);
-    constexpr auto overflow = size_overflow_maxi - add;
+    static_assert(add <= size_overflow);
+    constexpr auto overflow = size_overflow - add;
     return size <= overflow;
 }
 
@@ -297,8 +299,8 @@ template<size_t mul, size_t add>
 [[nodiscard]] constexpr bool has_size_mul_add(const size_t size) noexcept
 {
     static_assert(mul > 0uz);
-    static_assert(add <= size_overflow_maxi);
-    constexpr auto overflow = (size_overflow_maxi - add) / mul;
+    static_assert(add <= size_overflow);
+    constexpr auto overflow = (size_overflow - add) / mul;
     return size <= overflow;
 }
 
@@ -326,7 +328,7 @@ template<size_t mul>
         return size * mul;
     }
 
-    return size_overflow_maxi;
+    return size_overflow;
 }
 
 template<size_t add>
@@ -337,7 +339,7 @@ template<size_t add>
         return size + add;
     }
 
-    return size_overflow_maxi;
+    return size_overflow;
 }
 
 template<class T>

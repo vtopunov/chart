@@ -38,7 +38,7 @@ namespace chart
         {
             [[maybe_unused]] constexpr auto index_epsf = numeric_eps_v<T>;
             [[maybe_unused]] constexpr auto index_minf = clamp_cast<T>(-1) + index_epsf;
-            [[maybe_unused]] constexpr auto index_maxf = clamp_cast<T>(size_overflow_maxi) - index_epsf;
+            [[maybe_unused]] constexpr auto index_maxf = clamp_cast<T>(size_overflow) - index_epsf;
             D_ASSERT(last >= index_minf);
             D_ASSERT(last <= index_maxf);
         }

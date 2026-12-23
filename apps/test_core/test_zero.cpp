@@ -1,5 +1,6 @@
 #include <core/zero.h>
 
+#include <array>
 #include <string>
 #include <vector>
 
@@ -155,6 +156,17 @@ void test_zero() noexcept
         static_assert(!has_positive_comparison_v<test_less_op_no_default_construct>);
         static_assert(!has_positive_comparison_v<nothing>);
         static_assert(!has_positive_comparison_v<test_zero_bool_op_neq>);
+    }
+
+    {
+        std::array<char, 123> ch_arr{};
+        D_ASSERT(std::all_of(ch_arr.cbegin(), ch_arr.cend(), [] (auto&& value) { return 0 == value; }));
+        D_ASSERT(is_eqz(ch_arr));
+        D_ASSERT(!is_neqz(ch_arr));
+
+        ch_arr[5] = 5;
+        D_ASSERT(!is_eqz(ch_arr));
+        D_ASSERT(is_neqz(ch_arr));
     }
 
     {

@@ -37,7 +37,7 @@ namespace
 
         const auto test_size_bytes = sizeof(ValueType) * size;
         const buffer_view_type right_b{ memory_construct, const_cast<void_type*>(data), test_size_bytes };
-        const buffer_view_type right_data_b{ memory_construct, const_cast<void_type*>(data), size_overflow_maxi };
+        const buffer_view_type right_data_b{ memory_construct, const_cast<void_type*>(data), size_overflow };
         const buffer_view_type right_size_b{ memory_construct, static_cast<void_type*>(std::prev(bnullptr)), test_size_bytes};
         const auto bdata = b.data();
         const auto bsize = b.size();

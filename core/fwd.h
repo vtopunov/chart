@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <climits>
 #include <cassert>
 #include <cerrno>
 
@@ -108,15 +109,18 @@ using noexcept_function_pointer_t = R(*) (Args...) noexcept;
 using doublemax_t = long double;
 using realf_t = float;
 using real_t = double;
-using denomi_t = uintmax_t;
+using denom_t = uintmax_t;
 
 constexpr size_t nbyte_arch{ sizeof(void*) };
 static_assert(nbyte_arch == sizeof(size_t));
 static_assert(nbyte_arch == sizeof(ptrdiff_t));
 
-inline constexpr denomi_t dynamic_denominator{ 0ull };
-inline constexpr size_t dynamic_extent{ SIZE_MAX };
-inline constexpr size_t small_size_mini{ 4uz * nbyte_arch };
+inline constexpr denom_t dynamic_denominator{ 0ull };
+inline constexpr ptrdiff_t numeric_ptrdiff_min{ PTRDIFF_MIN };
+inline constexpr ptrdiff_t numeric_ptrdiff_max{ PTRDIFF_MAX };
+inline constexpr size_t numeric_size_max{ SIZE_MAX };
+inline constexpr size_t dynamic_extent{ numeric_size_max };
+inline constexpr size_t small_size_min{ 4uz * nbyte_arch };
 
 template<size_t L, size_t R>
 inline constexpr size_t max_size_v = (L < R) ? R : L;
@@ -188,7 +192,7 @@ template<class T> class intrusive_list_ref;
 template<class T> class intrusive_list;
 
 
-template <class T, denomi_t = dynamic_denominator>
+template <class T, denom_t = dynamic_denominator>
 struct rational;
 
 

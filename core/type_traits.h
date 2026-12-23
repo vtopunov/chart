@@ -141,7 +141,7 @@ inline constexpr index_constant<Value> index_constant_v{};
 struct less_fn
 {
     template <class L, class R>
-    [[nodiscard]] constexpr auto operator()(const L& left, const R& right) const noexcept
+    [[nodiscard]] static constexpr auto operator()(const L& left, const R& right) noexcept
         -> decltype(left < right)
     {
         return left < right;
@@ -156,6 +156,36 @@ using is_less = std::bool_constant<!!less_op(L::value, R::value)>;
 template<class L, class R>
 inline constexpr bool is_less_v = is_less<L, R>::value;
 
+struct eq_fn
+{
+    template <class L, class R>
+    [[nodiscard]] static constexpr auto operator()(const L& left, const R& right) noexcept
+        -> decltype(left == right)
+    {
+        return left == right;
+    }
+};
+
+inline constexpr eq_fn eq_op{};
+
+template <class L, class R, class Op>
+[[nodiscard]] constexpr auto op_for_same(const L& left, const R& right, Op op) noexcept -> decltype(op(left, right))
+{
+    static_assert(std::is_same_v<L, R>);
+    return op(left, right);
+}
+
+template <class L, class R>
+[[nodiscard]] constexpr auto less_op_for_same(const L& left, const R& right) noexcept -> decltype(op_for_same(left, right, less_op))
+{
+    return op_for_same(left, right, less_op);
+}
+
+template <class L, class R>
+[[nodiscard]] constexpr auto eq_op_for_same(const L& left, const R& right) noexcept -> decltype(op_for_same(left, right, eq_op))
+{
+    return op_for_same(left, right, eq_op);
+}
 
 template<class L, class... OrR>
 using is_same_or = std::disjunction<std::is_same<L, OrR>...>;
@@ -609,22 +639,22 @@ template<class L, class R>
 inline constexpr bool has_assignment_op_v = has_assignment_op<L, R>::value;
 
 template<class L, class R = L>
-using decl_eq_op_t = decltype(std::declval<const L&>() == std::declval<const R&>());
+using decl_eq_op_t = decltype(eq_op(std::declval<const L&>(), std::declval<const R&>()));
 
 template<class L, class R = L>
 using decl_neq_op_t = decltype(std::declval<const L&>() != std::declval<const R&>());
 
 template<class L, class R = L>
-using decl_n_op_eq_op_t = decltype(!(std::declval<const L&>() == std::declval<const R&>()));
-
-template<class L, class R = L>
-using decl_n_op_neq_op_t = decltype(!(std::declval<const L&>() != std::declval<const R&>()));
-
-template<class L, class R = L>
 using decl_less_op_t = decltype(less_op(std::declval<const L&>(), std::declval<const R&>()));
 
+template<class T>
+using decl_n_op_t = decltype(!std::declval<const T&>());
+
 template<class L, class R = L>
-using decl_nless_op_t = decltype(!std::declval<decl_less_op_t<L, R>>());
+using decl_n_op_eq_op_t = decl_n_op_t<decl_eq_op_t<L, R> >;
+
+template<class L, class R = L>
+using decl_nless_op_t = decl_n_op_t<decl_less_op_t<L, R> >;
 
 
 template<class T>

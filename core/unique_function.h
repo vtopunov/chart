@@ -482,8 +482,8 @@ namespace private_detail_function
             }
         };
 
-        static_assert(small_size_mini == sizeof(unique_function<void()>));
-        static_assert((4uz * nbyte_arch) == small_size_mini);
+        static_assert(small_size_min == sizeof(unique_function<void()>));
+        static_assert((4uz * nbyte_arch) == small_size_min);
     }
 }
 

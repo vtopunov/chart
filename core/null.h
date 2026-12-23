@@ -193,7 +193,6 @@ namespace private_detail_null
     {
         using private_detail_null_type::null_v;
         using private_detail_null_type::is_null_constructible;
-        using namespace private_detail_zero::private_detail_compare;
 
         template<class T, template<class, class> class Op>
         using op_result_t = typename std::enable_if_t<std::conjunction_v<std::negation<is_null_type<T>>, is_null_constructible<T>>, enable_if_detected<Op, T, T>>::type;
@@ -207,13 +206,13 @@ namespace private_detail_null
         template<class T>
         [[nodiscard]] constexpr eq_op_result_t<T> eqn(const T& value) noexcept
         {
-            return eq_op<T>(value, null_v<T>);
+            return private_detail_zero::private_detail_compare::eq_op<T>(value, null_v<T>);
         }
 
         template<class T>
         [[nodiscard]] constexpr neq_op_result_t<T> neqn(const T& value) noexcept
         {
-            return neq_op<T>(value, null_v<T>);
+            return private_detail_zero::private_detail_compare::neq_op<T>(value, null_v<T>);
         }
     }
 

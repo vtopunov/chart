@@ -7,21 +7,21 @@
 #include <core/span.h>
 
 
-static_assert(std::is_unsigned_v<denomi_t>);
+static_assert(std::is_unsigned_v<denom_t>);
 
-template<denomi_t UDen>
+template<denom_t UDen>
 inline constexpr bool is_dynamic_denominator_v = (UDen == dynamic_denominator);
 
-template<denomi_t UDen>
+template<denom_t UDen>
 using is_dynamic_denominator = std::bool_constant< is_dynamic_denominator_v<UDen> >;
 
-template<denomi_t UDen>
+template<denom_t UDen>
 struct denominator_traits
 {
     static constexpr int popcount = std::popcount(UDen);
     static constexpr int countl_zero = std::countl_zero(UDen);
     static constexpr bool has_single_bit = (popcount == 1);
-    static constexpr int fraction_width = numeric_digits_v<denomi_t> - countl_zero - 1;
+    static constexpr int fraction_width = numeric_digits_v<denom_t> - countl_zero - 1;
     static constexpr bool is_dynamic = is_dynamic_denominator_v<UDen>;
 };
 
@@ -29,16 +29,16 @@ static_assert(!denominator_traits<dynamic_denominator>::has_single_bit);
 static_assert(-1 == denominator_traits<dynamic_denominator>::fraction_width);
 
 
-template<denomi_t UDen, class T>
+template<denom_t UDen, class T>
 [[nodiscard]] constexpr bool has_denominator_mul(const T num) noexcept
 {
     static_assert(UDen > 0ull);
     static_assert(std::is_integral_v<T>);
-    static_assert(sizeof(T) <= sizeof(denomi_t));
+    static_assert(sizeof(T) <= sizeof(denom_t));
 
     if constexpr (std::is_signed_v<T>)
     {
-        using numden_common_t = std::make_signed_t<denomi_t>;
+        using numden_common_t = std::make_signed_t<denom_t>;
         constexpr auto numden_common_maxi = numeric_max_v<numden_common_t>;
         constexpr auto numden_common_mini = numeric_min_v<numden_common_t>;
         constexpr auto den = narrow<numden_common_t>(UDen);
@@ -48,16 +48,16 @@ template<denomi_t UDen, class T>
     }
     else
     {
-        constexpr auto u_denominator_maxi = numeric_max_v<denomi_t>;
+        constexpr auto u_denominator_maxi = numeric_max_v<denom_t>;
         constexpr auto overflow = u_denominator_maxi / UDen;
         return num <= overflow;
     }
 }
 
 template<class T>
-using denominator_for_t = copy_signed_t<T, denomi_t>;
+using denominator_for_t = copy_signed_t<T, denom_t>;
 
-template<denomi_t UDen, class T>
+template<denom_t UDen, class T>
 [[nodiscard]] constexpr denominator_for_t<T> denominator_mul(const T num) noexcept
 {
     D_ASSERT(has_denominator_mul<UDen>(num));
@@ -67,7 +67,7 @@ template<denomi_t UDen, class T>
 
 namespace private_detail_rational
 {
-    template <class T, denomi_t UDen>
+    template <class T, denom_t UDen>
     struct rational_numden_base
     {
         using int_type = T;
@@ -129,7 +129,7 @@ namespace private_detail_rational
     }
 }
 
-template <class T, denomi_t UDen>
+template <class T, denom_t UDen>
 struct rational : private_detail_rational::rational_numden_base<T, UDen>
 {
     using rational_base_type = private_detail_rational::rational_numden_base<T, UDen>;
@@ -279,7 +279,7 @@ struct rational_detector : std::false_type
     using removed_rational_type = T;
 };
 
-template <class T, denomi_t UDen>
+template <class T, denom_t UDen>
 struct rational_detector<rational<T, UDen>> : std::true_type
 {
     using removed_rational_type = T;
@@ -305,13 +305,13 @@ template<class T>
 using remove_rational_t = typename remove_rational<T>::type;
 
 
-template<class Out, class T, denomi_t UDen>
+template<class Out, class T, denom_t UDen>
 [[nodiscard]] constexpr std::enable_if_t<std::negation_v<is_dynamic_denominator<UDen>>, Out> floor_to(const rational<T, UDen>& fp) noexcept
 {
     return narrow<Out>(fp.discard_fraction());
 }
 
-template<class Out, class T, denomi_t UDen>
+template<class Out, class T, denom_t UDen>
 [[nodiscard]] constexpr std::enable_if_t<std::negation_v<is_dynamic_denominator<UDen>>, Out> ceil_to(const rational<T, UDen>& fp) noexcept
 {
     return narrow<Out>(fp.discard_fraction() + !!fp.fraction());
@@ -350,7 +350,7 @@ template<class T>
     };
 }
 
-template<class T, denomi_t UDen>
+template<class T, denom_t UDen>
 constexpr doublemax_t rational_to_float(const rational<T, UDen>& src) noexcept
 {
     return narrow<doublemax_t>(src.num) / narrow<doublemax_t>(src.den);
@@ -392,7 +392,7 @@ template<class Target, class Source>
     }
 }
 
-template<class T, denomi_t UDen>
+template<class T, denom_t UDen>
 [[nodiscard]] constexpr std::enable_if_t<std::is_signed_v<T>, rational<T, UDen> > operator - (const rational<T, UDen>& left) noexcept
 {
     if constexpr (UDen == dynamic_denominator)
@@ -443,7 +443,7 @@ template<class T, uintmax_t UDen>
     }
 }
 
-template<class T, denomi_t UDen, class U>
+template<class T, denom_t UDen, class U>
 [[nodiscard]] constexpr std::enable_if_t
 <
     is_safe_numeric_conversion_v<T, U>,
@@ -717,7 +717,7 @@ constexpr rational<T> parse_rational(span<const char> string) noexcept
     return simplify(r);
 }
 
-template<class T, denomi_t UDen>
+template<class T, denom_t UDen>
 [[nodiscard]] constexpr rational<T, UDen> rational<T, UDen>::instance(span<const char> string) noexcept
 {
     const auto r = parse_rational<T>(string);

@@ -143,3 +143,7 @@ using tr_numeric_digits = std::integral_constant<
     std::decay_t<decltype(numeric_digits_v<T>)>, 
     numeric_digits_v<T>
 >;
+
+static_assert(eq_op_for_same(numeric_ptrdiff_min, numeric_min_v<ptrdiff_t>));
+static_assert(eq_op_for_same(numeric_ptrdiff_max, numeric_max_v<ptrdiff_t>));
+static_assert(eq_op_for_same(numeric_size_max, numeric_max_v<size_t>));

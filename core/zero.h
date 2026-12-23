@@ -30,7 +30,7 @@ namespace private_detail_zero
         {
             using is_zero_constructible_constant_type = std::true_type;
 
-            constexpr operator T () const noexcept
+            [[nodiscard]] static constexpr T operator () () noexcept
             {
                 return T{};
             }
@@ -45,7 +45,7 @@ namespace private_detail_zero
         {
             using is_zero_constructible_constant_type = std::true_type;
 
-            constexpr operator T () const noexcept
+            [[nodiscard]] static constexpr T operator () () noexcept
             {
                 return T::zero();
             }
@@ -63,9 +63,9 @@ namespace private_detail_zero
             static_assert(!std::is_reference_v<T>);
             using zero_value_type = T;
 
-            [[nodiscard]] static constexpr T operator () () noexcept
+            [[nodiscard]] constexpr operator T () const noexcept
             {
-                return zero_type::operator T();
+                return zero_type::operator () ();
             }
         };
 
@@ -83,7 +83,7 @@ namespace private_detail_zero
             template<class T, std::enable_if_t<is_void_zero_constructible_v<T>, int> = 0>
             constexpr operator T () const noexcept
             {
-                return default_v<zero_type0<T> > ;
+                return zero_type0<T>::operator () ();
             }
         };
 

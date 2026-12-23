@@ -163,8 +163,8 @@ namespace small_vector_exceptions
     constexpr auto mul = optimal_memory_growth(optimal_memory_growth(1uz));
     constexpr auto add = 1uz;
 
-    constexpr auto overflow = size_overflow_maxi / mul;
-    static_assert(add <= (size_overflow_maxi - overflow * mul));
+    constexpr auto overflow = size_overflow / mul;
+    static_assert(add <= (size_overflow - overflow * mul));
 
     D_ASSERT(0uz < value);
     if (value <= overflow) [[likely]]
@@ -172,7 +172,7 @@ namespace small_vector_exceptions
         return value * mul + add;
     }
 
-    return size_overflow_maxi;
+    return size_overflow;
 }
 
 constexpr size_t small_vector_min_static_size_bytes_v = size_align<sizeof(buffer_void_base)>(std::max
@@ -955,7 +955,7 @@ private:
     size_type size_;
 };
 
-static_assert(small_size_mini == sizeof(small_vector<char>));
-static_assert(small_size_mini == sizeof(small_vector<std::pair<void*, void*> >));
+static_assert(small_size_min == sizeof(small_vector<char>));
+static_assert(small_size_min == sizeof(small_vector<std::pair<void*, void*> >));
 
 D_WARNING_POP
