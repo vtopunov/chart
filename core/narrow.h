@@ -224,11 +224,18 @@ namespace private_detail_narrow
     template<class T>
     constexpr auto u_distance(T first, T last) noexcept -> decltype(to_unsigned(last - first))
     {
-        D_ASSERT(last >= first);
+        D_ASSERT(first <= last);
         return to_unsigned(last - first);
     }
 
+    template<class T>
+    constexpr auto u_abs_distance(T first, T last) noexcept -> decltype(to_unsigned(last - first))
+    {
+        return to_unsigned((first <= last) ? (last - first) : (first - last));
+    }
+
     static_assert(std::is_same_v<size_t, decltype(u_distance(std::declval<const std::byte*>(), std::declval<const std::byte*>()))>);
+    static_assert(std::is_same_v<size_t, decltype(u_abs_distance(std::declval<const std::byte*>(), std::declval<const std::byte*>()))>);
 }
 
 using private_detail_narrow::is_narrowing_v;
@@ -243,5 +250,6 @@ using private_detail_narrow::numeric_cast;
 using private_detail_narrow::to_unsigned;
 using private_detail_narrow::to_signed;
 using private_detail_narrow::u_distance;
+using private_detail_narrow::u_abs_distance;
 
 D_WARNING_POP
